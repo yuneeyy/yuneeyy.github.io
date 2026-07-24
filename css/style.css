@@ -3,28 +3,35 @@
    Design tokens
    ========================================================================== */
 :root{
-  --bg:            #0B0C0D;
+  --bg:            #e9e9e9;
   --bg-raised:     #101113;
   --surface:       #1B1C1E;
   --surface-line:  #2E3033;
-  --text:          #EFEFEC;
-  --text-muted:    #9A9CA1;
+  --text:          #191919;
+  --text-muted:    #212121;
   --text-faint:    #5C5E62;
-  --accent:        #8FB7FF;
+  --accent:        #3b3b3b;
   --accent-dim:    rgba(143,183,255,.14);
   --accent-line:   rgba(143,183,255,.35);
 
-  --display: 'Instrument Serif', ui-sans-serif, sans-serif; 
+  --display: 'Instrument Serif', ui-sans-serif, sans-serif;
   --body:    'Inter', ui-sans-serif, sans-serif;
   --mono:    'Inter', ui-monospace, monospace;
 
-  --container: 1120px;
+  --container: 100%;
   --gutter: clamp(20px, 5vw, 64px);
   --radius: 2px;
 }
 
+/* ==========================================================================
+   Reset / base
+   ========================================================================== */
 *,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
+
+html{
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
@@ -39,12 +46,16 @@ body{
   font-size:16px;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
 }
 
 a{ color:inherit; }
-
-h1,h2{ font-family:var(--display); margin:0; letter-spacing:0.01em; }
-
+h1,h2{ font-family:var(--display); margin:0; letter-spacing:0.01em; -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;}
 img{ display:block; max-width:100%; }
 
 /* subtle film-grain overlay for atmosphere */
@@ -55,98 +66,60 @@ img{ display:block; max-width:100%; }
 }
 
 /* ==========================================================================
-   Header / Nav (硬朗磨砂·滚动响应版)
+   Header / Nav
+   Frosted-glass bar that only picks up a background once the page scrolls
+   (see floating-nav.js, which toggles .is-scrolled).
    ========================================================================== */
-
-.site-header {
-  position: fixed; 
-  top: 0; left: 0; right: 0; 
-  z-index: 100;
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between; 
-  height: 60px;
-  padding: 0px var(--gutter);
-  background: transparent;
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  height:60px;
+  padding:0 var(--gutter);
+  background:transparent;
+  transition:all .5s cubic-bezier(.16,1,.3,1);
 }
 
-.site-header.is-scrolled {
-  /* 确保这里有背景色，即使是很淡的颜色 */
-background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  
-  /* 2. 核心：在磨砂之上叠加一个“边缘遮罩” */
-  /* 使用 mask-image 实现羽化，确保它作用在模糊背景上 */
-  -webkit-mask-image: linear-gradient(
-    to bottom, 
-    black 0%,    /* 顶部完全显示 */
-    black 60%,   /* 中间主体完全显示 */
-    transparent 100% /* 边缘 60%-100% 区域进行线性平滑羽化 */
-  );
-  mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
-  
-  /* 确保遮罩覆盖整个区域 */
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-}
-
-.logo-link {
+.logo-link{
   font-size:clamp(14px, 1.6vw, 16px);
-  font-weight: 600;
-  display: flex;
-  text-decoration: none;
-  color: var(--text);
-  padding: 8px 12px;
-  border-radius: 4px;
-  transition: background 0.3s ease;
+  font-weight:600;
+  display:flex;
+  text-decoration:none;
+  color:var(--text);
+  padding:0px;
+  border-radius:4px;
+  transition:background .3s ease;
+}
+.logo-link:hover{ color:var(--text-faint); }
+
+.nav-actions{
+  display:flex; align-items:center; gap:10px;
+}
+.scroll-percent{
+  font-family:var(--mono);
+  font-size: clamp(14px, 1.6vw, 16px); 
+  color:var(--text-muted);
+  min-width:2.6em; text-align:right;
+  font-variant-numeric:tabular-nums;
 }
 
-.logo-link:hover {
-  background:none;
-  color: #fff;
+.nav-button{
+  display:flex; align-items:center; gap:2px;
+  padding:8px 12px;
+  text-decoration:none;
+  color:var(--text);
+  font-family:var(--mono);
+  font-size:clamp(14px, 1.6vw, 16px);
+  border-radius:4px;
+  transition:background .3s ease;
 }
+.nav-button:hover{ color:var(--text-faint); }
 
-.nav-button {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 12px;
-  text-decoration: none;
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: clamp(14px, 1.6vw, 16px);
-  border-radius: 4px;
-  transition: background 0.3s ease;
+.arrow-icon{
+  width:20px; height:20px;
+  stroke:var(--text);
+  transition:transform .3s cubic-bezier(.16,1,.3,1);
 }
-
-.nav-button:hover {
-  background: none;
-  color: #fff;
-}
-
-.arrow-icon {
-  width: 20px;
-  height: 20px;
-  stroke: var(--text);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* 悬停时，箭头做一个轻微的旋转或位移，提示它是“可点击的” */
-.nav-button:hover .arrow-icon {
-  transform: translateX(3px); /* 悬停时箭头向右轻微移动 */
-}
-
-
-/* ==========================================================================
-   Control horizontal scroll on mobile to avoid accidental overscroll
-   html, body {
-  overflow-x: hidden;
-}
-   ========================================================================== */
-
-
+.nav-button:hover .arrow-icon{ transform:translateX(3px); color:var(--text-faint)}
 
 /* ==========================================================================
    Reveal-on-scroll
@@ -158,128 +131,199 @@ background: rgba(0, 0, 0, 0.2);
 [data-reveal].is-visible{ opacity:1; transform:translateY(0); }
 
 /* ==========================================================================
-   Hero  min-height: calc(100dvh - 80px); if there is any navbar
+   Hero
    ========================================================================== */
 .hero{
+  position:relative;
+  overflow:hidden;
   max-width:var(--container); margin:0 auto;
   padding: clamp(48px,10vh,80px) var(--gutter) clamp(40px,8vh,80px);
   display:grid; gap:clamp(24px,5vw,64px);
-  justify-items: center; 
-  align-items: center;
-  min-height: 100dvh; 
-  box-sizing: border-box; 
+  justify-items:center; align-items:center;
+  min-height:100dvh;
+  scroll-margin-top:0;
 }
 
-/*grid-template-columns: 1.15fr .85fr;*/
+.hero-copy{
+  display:flex; flex-direction:column; align-items:center;
+  text-align:center;
+  min-height:100%;
+  max-width:52rem;
+  margin:0 auto;
+  position:relative; z-index:1;
+}
 
-.eyebrow {
-  font-family: var(--mono); 
-  font-size: 12px; 
-  letter-spacing: .12em; 
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .12em;
   text-transform: uppercase;
   margin: 0 0 18px;
-
-  display: inline-block; 
-
-  background: linear-gradient(135deg, #ffffff 0%, #ffffff81 100%); 
-  
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff81 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent; 
+  -webkit-text-fill-color: transparent;
 }
+
 .hero-title{
-  font-size:clamp(48px, 6.6vw, 90px);
-  font-weight:300; line-height:1em; color:var(--text); letter-spacing: -.04em;
-  text-align: center; 
-  margin: 0 auto;
-  margin-bottom: 0;
-  margin: clamp(32px, 15vh, 80px) 0 clamp(32px, 15vh, 400px);
-  max-width: 50rem;
+  font-size:clamp(48px, 6.6vw, 72px);
+  font-weight:300; line-height:1; color:var(--text); letter-spacing:-.04em;
+  text-align:center;
+  margin: clamp(32px, 15vh, 80px) auto clamp(32px, 15vh, 400px);
+  max-width:50rem;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
 }
+
 .hero-lede{
-  margin:28px 0 0; max-width:60ch; font-size:clamp(14px, 1.6vw, 16px);
-  line-height: 1.4;
-  text-align: center; 
-  max-width: 34rem; 
-  margin: 0 auto;
+  font-size:clamp(14px, 1.6vw, 16px);
+  line-height:1.4;
+  text-align:center;
+  max-width:34rem;
+  margin:0 auto;
   font-weight:300;
   color:var(--text-muted);
 }
 
-.hero-meta {
+.hero-meta{
+  margin-top:auto;
+  margin-bottom:clamp(32px, 15vh, 82px);
+  display:flex; flex-direction:column; align-items:center;
 
-  margin-top: auto; 
-  margin-bottom: clamp(32px, 15vh, 64px); 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  /* 🌟 动效初始状态：隐藏且微下沉 */
-  opacity: 0;
-  transform: translateY(6px);
-  
-  /* 🌟 动效定义：让 opacity 和 transform 产生平滑位移 */
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
 }
 
-/* 🌟 触发状态：当父级或自身获得激活类名时（请根据你网站触发 reveal 的类名调整，例如 .is-visible） */
-.is-visible .hero-meta, 
-[data-reveal].is-visible .hero-meta {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-  
-  /* 🌟 核心延迟：确保标题播完后再浮现 */
-  transition-delay: 0.9s !important;
+/* fires after the word-reveal title finishes animating */
+.is-visible .hero-meta,
+[data-reveal].is-visible .hero-meta{
+  opacity:1 !important;
+  transform:translateY(0) !important;
+  transition-delay:.9s !important;
 }
 
-.frame--portrait{ aspect-ratio:4/5; }
-
-.intro-line{
-  max-width:66ch; margin: 0 auto clamp(64px,12vh,120px); padding:0 var(--gutter);
-  font-family:var(--display); font-weight:500; font-size:clamp(19px,2.4vw,26px);
-  line-height:1.5; color:var(--text);
-  border-left:2px solid var(--accent-line); padding-left:24px;
+.title{
+  font-size:clamp(14px, 1.6vw, 16px);
+  font-weight:600;
+  margin-top:auto;
+  margin-bottom:5px;
 }
-
-.title {
-  font-size: clamp(14px, 1.6vw, 16px);
-  font-weight: 600; 
-  margin-top: auto;
-  margin-bottom: 5px;
-}
-
-.title-divider {
-  margin: 0 10px;
-  opacity: 0.4;  
-  font-weight: 200;
-}
-
-.title-sub {
-  font-weight: 300;
-}
-
+.title-divider{ margin:0 10px; opacity:.4; font-weight:200; }
+.title-sub{ font-weight:300; }
 
 /* ==========================================================================
    Scroll down arrow indicator
    ========================================================================== */
-
-.scroll-down-arrow {
-  position: absolute;
-  bottom: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--text);
-  font-size: 24px;
-  opacity: 0.6;
-  
-  /* 触发动画：bounce 是循环的上下跳动 */
-  animation: bounce 2s infinite ease-in-out;
+.scroll-down-arrow{
+  position:absolute; bottom:60px; left:50%;
+  transform:translateX(-50%);
+  color:var(--text); font-size:24px; opacity:.6;
+  animation:bounce 2s infinite ease-in-out;
+}
+@keyframes bounce{
+  0%, 100%{ transform:translateY(0) translateX(-50%); }
+  50%{ transform:translateY(-10px) translateX(-50%); }
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateY(0) translateX(-50%); }
-  50% { transform: translateY(-10px) translateX(-50%); }
+
+/* ==========================================================================
+   Word-reveal animation (used on .word-reveal headings)
+   ========================================================================== */
+.word-reveal{ display:block; }
+.word-reveal .word-space{ display:inline-block; }
+.word-reveal .word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(35px);
+}
+
+[data-reveal].is-visible .word-reveal .word,
+.word-reveal.is-visible .word{
+  animation:revealWordPerfect .9s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(var(--word-index) * 0.08s) !important;
+}
+
+@keyframes revealWordPerfect{
+  0%{ opacity:0; transform:translateY(35px); }
+  30%{ opacity:0; }
+  100%{ opacity:1; transform:translateY(0); }
+}
+
+/* ==========================================================================
+   Image trail (desktop cursor interaction — see image-trail.js)
+   ========================================================================== */
+#image-trail-container{
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:9999;
+}
+
+.trail-image{
+  position:fixed; left:0; top:0;
+  width:clamp(140px, 15vw, 220px);
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:var(--radius);
+
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.4);
+  transition:transform .6s cubic-bezier(.16,1,.3,1), opacity .5s cubic-bezier(.16,1,.3,1);
+}
+.trail-image.is-active{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+.trail-image.is-fading{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(1.05);
+  transition:transform .4s ease, opacity .4s ease;
+}
+
+/* ==========================================================================
+   Mobile hero frame (touch/narrow-screen cursor-trail fallback — see mobile-frame.js)
+   ========================================================================== */
+.hero-image-frame{ display:none; }
+
+@media (max-width: 1200px){
+  .trail-image{ display:none !important; }
+
+  .hero-image-frame{
+    display:block !important;
+    position:relative;
+    width:100%; max-width:480px;
+    aspect-ratio:16/9;
+    margin:40px auto;
+    overflow:hidden;
+    border-radius:var(--radius, 12px);
+    box-shadow:none !important;
+    background-color:#0b0b0b;
+  }
+  .hero-image-frame::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(0,0,0,.2) 0%, transparent 40%);
+    z-index:4; pointer-events:none;
+  }
+
+  .frame-img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    opacity:0; z-index:1;
+    transition:opacity .6s ease-in-out;
+  }
+  .frame-img.is-playing{ opacity:1 !important; z-index:3; }
+  .frame-img.was-playing{ opacity:1 !important; z-index:2; transition:none !important; }
+
+  h1.hero-title{ margin:24px 0 !important; }
 }
 
 /* ==========================================================================
@@ -288,15 +332,13 @@ background: rgba(0, 0, 0, 0.2);
 .project{
   max-width:var(--container); margin:0 auto;
   padding: clamp(56px,9vh,96px) var(--gutter);
-  border-top:1px solid var(--surface-line);
+  border-top:none;
+  scroll-margin-top:90px;
 }
-
-.project-header{
-   max-width:70ch; margin-bottom:clamp(28px,5vh,48px);  
-  }
-
+.project-header{ max-width:90ch; margin-bottom:clamp(28px,5vh,48px); }
 .project-header h2{
-  font-size:clamp(40px, 4.8vw, 60px); font-weight:400; margin-bottom:14px; line-height:1em; color:var(--text); letter-spacing: -.04em;
+  font-size:clamp(40px, 4.8vw, 60px); font-weight:400; margin-bottom:14px;
+  line-height:1; color:var(--text); letter-spacing:-.04em;
 }
 .project-copy{ color:var(--text-muted); font-size:clamp(15px,1.5vw,17px); max-width:58ch; }
 
@@ -305,22 +347,29 @@ background: rgba(0, 0, 0, 0.2);
    Grey placeholder = an artboard, styled after a design-tool selection frame.
    Corner brackets + a mono layer-name tag stay visible whether or not a
    real image has loaded, so the composition always reads as "annotated".
+
+   Every frame is 16:9 by default — full-width, or inside a 2/3/4-column
+   row, the ratio never changes, only the column count does. That's what
+   keeps the grid feeling like one consistent system instead of a mix of
+   different crop shapes.
    ========================================================================== */
 .frame{
   position:relative;
   margin:0;
   background:var(--surface);
-  border:1px solid var(--surface-line);
+  border:none;
   border-radius:var(--radius);
   overflow:hidden;
-  aspect-ratio:16/10;
+  aspect-ratio:16/9;
   isolation:isolate;
+  z-index:1;
 }
-.frame img{
+.frame img, .frame iframe{
   width:100%; height:100%; object-fit:cover;
   transform:scale(1.01);
   filter:saturate(.96);
   transition:transform .7s cubic-bezier(.22,1,.36,1), filter .5s ease;
+  border:0;
 }
 .frame:hover img{ transform:scale(1.045); filter:saturate(1.05); }
 
@@ -330,29 +379,12 @@ background: rgba(0, 0, 0, 0.2);
 /* corner brackets */
 .frame::before{
   content:''; position:absolute; inset:10px; z-index:2;
-  background:
-    linear-gradient(var(--accent-line),var(--accent-line)) top left / 14px 1px no-repeat,
-    linear-gradient(var(--accent-line),var(--accent-line)) top left / 1px 14px no-repeat,
-    linear-gradient(var(--accent-line),var(--accent-line)) top right / 14px 1px no-repeat,
-    linear-gradient(var(--accent-line),var(--accent-line)) top right / 1px 14px no-repeat,
-    linear-gradient(var(--accent-line),var(--accent-line)) bottom left / 14px 1px no-repeat,
-    linear-gradient(var(--accent-line),var(--accent-line)) bottom left / 1px 14px no-repeat,
-    linear-gradient(var(--accent-line),var(--accent-line)) bottom right / 14px 1px no-repeat,
-    linear-gradient(var(--accent-line),var(--accent-line)) bottom right / 1px 14px no-repeat;
   opacity:0; transition:opacity .4s ease;
 }
 .frame:hover::before{ opacity:1; }
 
-/* layer-name tag, built from the data-label attribute */
-.frame::after{
-  content: attr(data-label);
-  position:absolute; left:8px; bottom:8px; z-index:2;
-  font-family:var(--mono); font-size:10px; letter-spacing:.02em;
-  color:var(--text-faint);
-  background:rgba(11,12,13,.55);
-  padding:3px 7px; border-radius:2px;
-  backdrop-filter:blur(2px);
-}
+/* Layer-name tag removed site-wide — data-label attributes stay in the
+   markup (harmless) but no longer render a visible corner tag on images. */
 
 /* placeholder state: no image found -> onerror adds .frame--empty */
 .frame--empty{
@@ -362,79 +394,157 @@ background: rgba(0, 0, 0, 0.2);
 .frame--empty img{ opacity:0; }
 .frame--empty::after{
   content: "drop image → " attr(data-label) ".jpg";
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  z-index:2;
+  font-family:var(--mono); font-size:12px; letter-spacing:.02em;
   color:var(--text-muted);
+  text-align:center;
+  white-space:nowrap;
 }
 
-.frame--wide{ aspect-ratio:16/10; }
+figure.frame{ display:block; }
+figure.frame figcaption{
+  background:none; padding:0;
+  margin-top:10px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  line-height:1.5;
+  letter-spacing:.01em;
+  color:var(--text-muted);
+  text-align:left;
+  max-width:56ch;
+}
+
+/* Optional shape variants — opt in only, the default everywhere else
+   (full-width and every row) stays 16:9. */
 .frame--square{ aspect-ratio:1/1; }
-.frame--full{ aspect-ratio:16/8; margin-bottom:14px; }
+.frame--vertical{ aspect-ratio:3/8; }
+
+/* Full-width single frame — same 16:9 as everything else, just spans the
+   whole row on its own. */
+.frame--full{ aspect-ratio:16/9; margin-bottom:14px; max-width:100%; height: auto;}
 .frame--full + .frame--full{ margin-top:32px; }
 
-.frame > figcaption{
-  position:static;
-  font-family:var(--body); font-size:14px; color:var(--text-muted);
-  margin-top:14px; max-width:58ch; pointer-events:auto;
-}
-figure.frame{ display:block; }
-figure.frame figcaption{ background:none; padding:0; }
+/* ==========================================================================
+   Frame rows — 2 / 3 / 4 columns, every child frame stays 16:9. Pick the
+   column count for the row; don't add aspect-ratio modifiers to children.
+   ========================================================================== */
+.frame-row{ display:grid; gap:clamp(8px,2vw,16px); margin-bottom:32px; }
+.frame-row--2{ grid-template-columns:repeat(2, 1fr); }
+.frame-row--3{ grid-template-columns:repeat(3, 1fr); }
+.frame-row--4{ grid-template-columns:repeat(4, 1fr); }
 
-.frame-row{ display:grid; gap:clamp(14px,2vw,24px); margin-bottom:32px; }
-.frame-row--2{ grid-template-columns:1fr 1fr; }
-
-.frame-grid{
-  display:grid; gap:clamp(10px,1.6vw,18px);
-  grid-template-columns:repeat(3, 1fr);
+@media (max-width: 860px){
+ .frame--full{max-width: 100% !important;} 
 }
 
 /* ==========================================================================
    Quotes
    ========================================================================== */
-.pull-quote {
-  /* 🌟 彻底干掉 margin 左右的推力，恢复干净的上下 margin */
-  margin: clamp(40px, 6vh, 64px) 0; 
-  
-  /* 🌟 让盒子占满或者保持合理的宽度 */
-  max-width: 100%; 
-  
-  font-family: var(--display); 
-  font-weight: 500;
-  font-size: clamp(20px, 2.8vw, 30px); 
-  line-height: 1.4;
-  color: var(--text); 
-  position: relative; 
-  padding-left: 0; 
-
-  /* 🌟 核心：让文字直接在右边排版，没有任何左边距打扰 */
-  text-align: left; 
+.pull-quote{
+  margin: clamp(40px, 6vh, 64px) 0;
+  max-width:100%;
+  font-family: var(--display);
+  font-weight:500;
+  font-size:clamp(20px, 2.8vw, 30px);
+  line-height:1.4;
+  color:var(--text);
 }
 
+/* Shared "breathing room" mechanism — pushes any block to the right side
+   of the container with a constrained width, used for both pull-quotes and
+   beat-block paragraphs so the whole case study can share the same rhythm.
+   Text inside reads normally left-to-right; only the box's position moves
+   right, not the text alignment itself. */
+.rt-block{
+  max-width: 50%;
+  margin-left: auto;
+  margin-right: 0;
+  text-align: left;
+}
+@media (max-width: 1200px){
+  .beat-block,
+  .rt-block,
+  .beat-block.rt-block,
+  .side-quote.rt-block {
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .expand-btn.rt-block {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+}
 
+/* Right-aligned quote, sitting in open whitespace between two full-bleed
+   frames — the Pentagram move. Composes with .rt-block for the alignment
+   mechanics; this class only carries the quote's own type treatment. */
+.side-quote{
+  margin: clamp(64px, 10vh, 120px) 0;
+  font-family: var(--display);
+  font-weight:500;
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.4;
+  color: var(--text);
+}
+
+@media (max-width: 760px){
+  .side-quote{
+    margin: clamp(40px, 8vh, 64px) 0;
+  }
+}
+
+/* .side-quote's own "margin: X 0" shorthand resets margin-left/right to 0,
+   which would cancel .rt-block's margin-left:auto push — same issue as
+   .beat-block had. This combined selector has higher specificity than
+   .side-quote alone, so the right-push wins regardless of source order. */
+.side-quote.rt-block{
+  margin-left:auto;
+  margin-right:0;
+}
 
 .closing-quote{
   max-width:var(--container); margin:0 auto; padding: clamp(80px,14vh,140px) var(--gutter);
-  font-family:var(--display); font-weight:400; text-align:center;
+  font-family:var(--display); font-weight:400; text-align:left;
   font-size:clamp(24px,4.4vw,46px); line-height:1.3; color:var(--text);
-  border-top:none;
 }
 
 /* ==========================================================================
    Footer
+   footer-title intentionally reuses hero-title's exact font attributes
+   (family, size clamp, weight, letter-spacing) so the close of the page
+   echoes the open.
    ========================================================================== */
 .site-footer{
   padding:clamp(48px,8vh,80px) var(--gutter) 48px;
-  text-align:center; border-top:1px solid var(--surface-line);
+  text-align:left; 
+  margin-top: 200px;
+  margin-bottom:60px;
 }
-.footer-links{
-  display:flex; justify-content:center; gap:clamp(20px,4vw,40px);
-  font-family:var(--mono); font-size:15px; margin:10px 0 24px;
+.footer-title{
+  font-family:var(--display);
+  font-size:clamp(40px, 4.8vw, 60px);
+  font-weight:300;
+  line-height:1;
+  color:var(--text);
+  letter-spacing:-.04em;
+  margin:0 0 14px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
 }
-.footer-links a{
-  text-decoration:none; color:var(--text);
+.footer-body{
+  font-size:17px; line-height:1.6; color:var(--text-muted);
+  max-width:70ch; margin:0 0 14px;
+}
+.footer-body a{
+  color:var(--text); text-decoration:none; 
   border-bottom:1px solid var(--surface-line);
-  padding-bottom:4px; transition:border-color .25s ease, color .25s ease;
+  padding-bottom:1px; transition:border-color .25s ease, color .25s ease;
 }
-.footer-links a:hover{ color:var(--accent); border-color:var(--accent); }
-.footer-meta{ color:var(--text-faint); font-size:13px; font-family:var(--mono); }
+.footer-body a:hover{ color:var(--accent); border-color:var(--accent); }
 
 /* ==========================================================================
    Focus visibility
@@ -447,318 +557,373 @@ a:focus-visible, button:focus-visible{
    Responsive
    ========================================================================== */
 @media (max-width: 860px){
-  .hero{ grid-template-columns:1fr; }
-  .frame--portrait{ aspect-ratio:16/10; order:-1; }
+  .hero{
+    min-height:calc(100dvh - 80px);
+    padding-top:40px; padding-bottom:40px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  h1.hero-title{ margin:0 !important; }
+
+  .title{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .title-divider{ display:none; }
+  .title-sub{ font-size:.85em; opacity:.7; }
+
+  .hero-meta{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    width:100%; text-align:center;
+  }
+
+  #image-trail-container{
+    max-height:300px; overflow:hidden; margin:20px 0;
+  }
+  #image-trail-container img{ width:100%; height:auto; object-fit:contain; }
+
   .frame-row--2{ grid-template-columns:1fr; }
-  .frame-grid{ grid-template-columns:repeat(2,1fr); }
-  .site-nav{ gap:16px; }
+  .frame-row--3{ grid-template-columns:repeat(2,1fr); }
+  .frame-row--4{ grid-template-columns:repeat(2,1fr); }
 }
 
 @media (max-width: 480px){
-  .site-header{ padding:14px var(--gutter); }
+  .site-header{ padding:0 var(--gutter); }
   body{ padding-top:64px; }
-  .frame-grid{ grid-template-columns:repeat(2,1fr); }
+  .frame-row--3{ grid-template-columns:1fr; }
+  .frame-row--4{ grid-template-columns:1fr; }
   .frame::after{ font-size:9px; }
 }
 
+
+
+
 /* ==========================================================================
-   Hero-grid
+   Project index — fanned hover cards
+   Cards overlap in a row; hovering one lifts it forward and reveals its
+   description, while its neighbours shift aside to make room. Uses the
+   same frame / corner-bracket / mono-tag language as the case-study frames
+   so it reads as part of the same system, not a bolted-on widget.
    ========================================================================== */
-.hero {
-  position: relative;
+.index-section{
+  max-width:var(--container); margin:100px auto; margin-bottom: 200px;
+  padding: clamp(48px,8vh,80px) var(--gutter);
+}
+.index-label{
+  font-family:var(--mono); font-size:12px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--text-faint);
+  margin:0 0 40px;
+}
+.index-fan{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:20px 0 8px;
+}
+.index-card{
+  --rot:0deg; --push:0px; --lift:0px; --scale:1; --reveal-y:36px; --reveal-o:0;
+  position:relative;
+  width:226px;
+  min-height:292px;
+  background:var(--surface);
+  border:none;
+  border-radius:none;
+  padding:16px;
   overflow: hidden;
+  margin-left:-20px;
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--text);
+  flex-shrink:0;
+  transform-origin:bottom center;
+  opacity: var(--reveal-o);
+  transform: translateY(calc(var(--lift) + var(--rand-y, 0px) + var(--reveal-y))) translateX(var(--push)) rotate(var(--rand-rot, 0deg)) scale(var(--scale));
+  filter: brightness(0.95);
+  transition: filter 0.5s ease, transform 0.6s cubic-bezier(.22,1,.36,1), box-shadow 0.4s ease, opacity 0.6s ease;
+  box-shadow:0 10px 30px rgba(0, 0, 0, 0.3);
+  display:flex; flex-direction:column;
+  isolation:isolate;
+  justify-content: flex-end;
+}
+.index-card:first-child{ margin-left:0; }
+
+
+.index-card.is-active::before{ opacity:1; }
+
+
+
+.index-card-img{
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; 
+  z-index: 1;    
+  background: none;
+}
+.index-card-img img{
+  width:100%; height:100%; object-fit:cover;
+  transition:filter .3s ease;
+}
+.index-card.is-active .index-card-img img{ filter:saturate(1.05); }
+
+.index-card-name{
+  font-family:var(--display); font-size:28px; font-weight:thin;
+  color:var(--text); margin:12px 0 8px; line-height:1;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+  position: relative;
+  z-index: 2; 
+  color: #ffffff;
+  margin: 0;
+  transition: margin-bottom 0.3s ease;
+  color: var(--card-accent);
 }
 
-#texture-canvas {
-  position: absolute;
-  inset: 0;
+
+.index-card-desc{
+  font-family:var(--body); 
+  font-size:12.5px; 
+  color:var(--text-muted);
+  line-height:1.2; 
+  margin:0;
+  height: 0; 
+  overflow: hidden;
+  opacity:0; 
+  transition: opacity .3s ease, height 0.3s ease, margin-top 0.3s ease, transform 0.3s ease;
+  transform: translateY(10px); 
+  z-index: 2;
+  position: relative;
+  color: var(--card-accent);
+}
+
+.index-card.is-active .index-card-desc{ 
+  opacity:1; 
+  transform:translateY(0); 
+  height: auto; 
+  margin-top: 8px;
+}
+
+.index-card.is-active .index-card-name {
+  margin-bottom: 4px;
+}
+
+.index-card.is-active {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+  z-index: 10; 
+}
+
+.index-fan:hover .index-card {
+  filter: contrast(0.5) saturate(0) brightness(1.2) opacity(0.9);
+}
+
+.index-fan .index-card:hover {
+  filter: brightness(1) saturate(1.1); 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+  transform: translateY(calc(var(--lift) + var(--rand-y, 0px) - 20px)) scale(1.05); 
+  z-index: 10;
+}
+
+
+
+@media (max-width:900px){
+  .index-fan{
+    flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch; justify-content:flex-start; gap:14px;
+    padding:12px 4px 20px; scrollbar-width:none;
+  }
+  .index-fan::-webkit-scrollbar{ display:none; }
+  .index-card{
+    margin-left:0 !important; flex:0 0 74%; max-width:250px;
+    scroll-snap-align:center; transform:none !important;
+    opacity:1 !important;
+    box-shadow:none  !important;
+    filter: brightness(1)!important;
+  }
+.index-card-desc {
+    opacity: 1 !important; 
+    transform: translateY(0) !important;
+    margin-top: 8px !important;
+    transition: none !important; 
+  }
+  .index-card .index-card-desc {
+    opacity: 1 !important; 
+    transform: translateY(0) !important;
+    height: auto !important; 
+    margin-top: 8px !important;
+  }
+.index-section{
+  max-width:var(--container); margin:0px auto!important; }
+
+.index-card.is-active .index-card-img img {
+  filter: saturate(1.05) brightness(1); 
+}
+.index-card-name {
+    margin-bottom: 8px !important;
+  }
+}
+/* ==========================================================================
+   Case study beat blocks — Problem / Decision / Result labels used inside
+   the flowing .project layout (see .frame-row / .frame--full above them).
+   ========================================================================== */
+.beat-block{
+  max-width:50%;
+  margin:0 0 40px;
+  display: block;
+}
+
+.beat-block p{ margin:60px 0; font-size:24px; line-height:1.35; color:var(--text-muted); font-weight:500; }
+
+/* .beat-block sets its own margin (0 0 40px), which resets margin-left/
+   right to 0 and would otherwise cancel .rt-block's margin-left:auto push.
+   This combined selector has higher specificity than .beat-block alone,
+   so it wins regardless of source order and actually pushes the box right. */
+.beat-block.rt-block{
+  margin-left:auto;
+  margin-right:0;
+  max-width:50%;
+}
+
+/* ==========================================================================
+   Expandable case studies — every .project has a short preview visible by
+   default. Clicking .expand-btn reveals the rest via a CSS grid-rows
+   collapse (no JS height calc needed). Because the button sits in the DOM
+   *after* .project-more, it naturally ends up at the true end of the
+   section once expanded, and back near the preview when collapsed.
+   ========================================================================== */
+.project-more{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1);
+}
+.project-more-inner{
+  overflow:hidden;
+  min-height:0;
+}
+.project-more-inner > .frame-row,
+.project-more-inner > .frame--full{ margin-top:24px; }
+.project-more-inner > .beat-block:first-child{ margin-top:8px; }
+.project[data-expanded="true"] .project-more{
+  grid-template-rows:1fr;
+}
+
+.expand-btn{
+  cursor:pointer;
+  appearance:none;
+  background:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono); 
+  font-size:clamp(14px, 1.6vw, 16px);
+  color:var(--text-muted);
+  border:2px solid var(--surface-line);
+  border-radius:var(--radius);
+  padding:10px 16px;
+  margin:24px 0 0;
+  transition:border-color .2s ease, color .2s ease;
+}
+.expand-btn:hover{ border-color:var(--accent); color:var(--text); }
+
+/* .expand-btn's own margin shorthand (24px 0 0) resets margin-left/right
+   to 0, same conflict as .beat-block and .side-quote had. Also: margin-
+   left:auto doesn't reliably push an inline-flex box (spec resolves auto
+   margins to 0 for inline-level elements) — switching to block-level flex
+   with a content-hugging width makes the auto margin actually take effect,
+   aligning the button flush right under the quote/beat-block column. */
+.expand-btn.rt-block{
+  display:flex;
+  width:max-content;
+  margin-left:auto;
+  margin-right:0;
+}
+.expand-btn .arrow-icon{
+  width:14px; height:14px;
+  stroke:currentColor;
+  transition:transform .3s cubic-bezier(.16,1,.3,1);
+}
+.project[data-expanded="true"] .expand-btn .arrow-icon{ transform:rotate(180deg); }
+
+/* ==========================================================================
+   Back to top
+   ========================================================================== */
+.to-top{
+  position:fixed; right:24px; bottom:24px;
+  width:46px; height:46px; border-radius:50%;
+  background:#e9e9e9; border:2px solid var(--surface-line);
+  stroke:var(--text);
+  color:var(--text); font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; z-index:200;
+  opacity:0; transform:translateY(8px); pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease, border-color .2s ease, color .2s ease;
+}
+.to-top.show{ opacity:1; transform:none; pointer-events:auto; }
+.to-top:hover{ border-color:var(--accent); color:var(--accent); }
+
+
+/* ==========================================================================
+   archive section
+   ========================================================================== */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+  gap:16px;
+}
+
+.img-wrapper {
+  width: 100%;
+  margin-bottom: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.img-wrapper img {
   width: 100%;
   height: 100%;
-  z-index: 0;
-  pointer-events: none;
+  object-fit: cover; 
+  transition: transform 0.5s ease;
 }
 
-.hero-copy {
-  display: flex;
-  flex-direction: column; 
-  align-items: center;     
-  text-align: center;
-  
-  min-height: 100%;          
-  box-sizing: border-box;
-  
-  max-width: 52rem;     
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
+.grid-item {
+  padding: 0px; 
+  border-bottom: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
-
-.frame {
-  position: relative;
-  z-index: 1;
+.grid-item:hover .img-wrapper img {
+  transform: scale(1.05); /* 增加 hover 动效 */
 }
 
-
-/* ==========================================================================
-   NEW WORD REVEAL ANIMATION (全自动逐字淡入飘上 - 修复版)
-   ========================================================================== */
-
-.word-reveal {
-  display: block;
-  
+.grid-title{
+  font-family:var(--body);
+  font-size:clamp(18px, 1.6vw, 24px);
+  color:var(--body);
 }
 
-.word-reveal .word-space {
-  display: inline-block;
-}
+.grid-desc{
+  font-family:var(--body);
+  font-size:clamp(14px, 1.6vw, 16px);
+  color:var(--text-muted);
 
-.word-reveal .word {
-  display: inline-block;
-  opacity: 0;
-  /* 🌟 初始状态：往下沉 20px，处于完全透明状态 */
-  transform: translateY(35px); 
 }
-
-/* 🌟 核心：当主 JS 的监听器给父级大容器打上 .is-visible 时，激活动画 */
-[data-reveal].is-visible .word-reveal .word,
-.word-reveal.is-visible .word {
-  /* 触发下方写好的 revealWord 动画，持续 0.85 秒 */
-  animation: revealWordPerfect 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-  
-  /* 🌟 核心修复：直接硬写原生计算，浏览器解析这个最稳，绝对不会丢失延迟 */
-  animation-delay: calc(var(--word-index) * 0.080s) !important;
-}
-
-/* ✨ 3. 终极黄金比例关键帧：用时间轴百分比，完美实现你想要的“人都到半路了，灯才开始亮” */
-@keyframes revealWordPerfect {
-  0% {
-    opacity: 0;
-    transform: translateY(35px); /* 起跑点：完全隐形 */
-  }
-  /* 🌟 重点在这里：动画已经跑了快三分之一（30%的时间），字已经往上冲到了 20px 左右 */
-  /* 但我们用关键帧死死压住它，让它的不透明度依然是 0！这就实现了完美的“空中错位现形” */
-  30% {
-    opacity: 0;
-  }
-  /* 从 30% 到 100% 的后半程，透明度才开始快速从 0 变到 100% */
-  100% {
-    opacity: 1;
-    transform: translateY(0); /* 完美归位 */
+@media (max-width: 1024px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-
-/* ✨ 轨道 B：纯粹管透明度，因为有额外的 +0.15s 延迟，它会晚出发，并在 0.5s 内快速变实 */
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-
-
-/* ==========================================================================
-  IMAGE TRAIL EFFECT
-   ========================================================================== */
-#image-trail-container {
-  position: fixed; /* 🌟 变成全局 fixed，不接受任何父元素的干扰 */
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;   /* 浮在最上方 */
-}
-
-.trail-image {
-  position: fixed; /* 🌟 必须和容器一致 */
-  left: 0;
-  top: 0;
-  width: clamp(140px, 15vw, 220px); 
-  aspect-ratio: 16/9;             
-  object-fit: cover;
-  border-radius: var(--radius);     
-  border: none;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); 
-  
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.4);
-  
-  transition: 
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
-    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.trail-image.is-active {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  transition: 
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
-    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.trail-image.is-fading {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(1.05);
-  transition: transform 0.4s ease, opacity 0.4s ease;
-}
-
-/* ==========================================================================
-   🖥️ 电脑端默认样式 (Desktop Base)
-   ========================================================================== */
-.hero-image-frame{
-  display: none;
-}
-
-
-/* ==========================================================================
-   📱 移动端与平板端样式 (Tablet & Mobile View < 1024px)
-   ========================================================================== */
-@media (max-width: 1200px) {
-  
-  /* 1. 强制关闭电脑端的图片跟随 DOM（双重保险） */
-  .trail-image {
-    display: none !important;
-  }
-  
- .hero-image-frame {
-    display: block !important;
-    position: relative;
-    width: 100%;
-    max-width: 480px; 
-    aspect-ratio: 16 / 9;
-    margin: 40px auto;
-    overflow: hidden; 
-    border-radius: var(--radius, 12px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    background-color: #0b0b0b;
+@media (max-width: 425px) {
+  .archive-grid {
+    grid-template-columns: 1fr;
+    gap: 30px; 
   }
 
-  .hero-image-frame::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, transparent 40%);
-    z-index: 4; 
-    pointer-events: none;
-  }
-  
-  /* 🌟 状态 A：默认状态。新图片老老实实呆在原地，完全透明 */
-  .frame-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    z-index: 1;
-    
-    /* 🌟 0.6秒均匀淡入，不加任何物理视差，眼睛最舒服 */
-    transition: opacity 0.6s ease-in-out;
-  }
-  
-  /* 🌟 状态 B：激活状态。新图片顺滑显现 */
-  .frame-img.is-playing {
-    opacity: 1 !important;
-    z-index: 3; 
-  }
+  .grid-item {
 
-  /* 🌟 状态 C：退位状态。旧图片在底下老老实实垫底，绝不闪烁 */
-  .frame-img.was-playing {
-    opacity: 1 !important; 
-    z-index: 2; 
-    transition: none !important; /* 瞬间切换层级，没有任何多余动作 */
-  }
-  
-  h1.hero-title {
-    margin: 24px 0px 24px 0px !important;
+    border-bottom: 1px solid var(--ink);
   }
 }
 
-
-/* 滚动条轨道：固定在屏幕右侧 */
-.scroll-indicator-track {
-  position: fixed;
-  top: 50%;
-  right: 12px;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 200px; /* 轨道高度 */
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
-  z-index: 9999;
-  opacity: 0; /* 默认隐藏 */
-  transition: opacity 0.3s ease; /* 优雅的淡入淡出 */
-}
-
-/* 轨道显示状态：只要有这个类名，就显示 */
-.scroll-indicator-track.is-visible {
-  opacity: 1;
-}
-
-/* 红色的指示滑块 */
-.scroll-indicator-bar {
-  width: 100%;
-  background: #ffffff;
-  border-radius: 2px;
-  transition: height 0.1s linear;
-}
-
-@media (max-width: 860px) {
-  .hero {
-    /* 取消强制的全屏高度，改为自适应 */
-    min-height: auto; 
-    /* 或者设置为一个更合理的视口高度，减去导航栏空间 */
-    min-height: calc(100dvh - 80px); 
-    padding-top: 40px; /* 给导航栏留出空间 */
-    padding-bottom: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  #image-trail-container {
-    /* 强制限制图片容器的高度，避免撑开 section */
-    max-height: 300px; 
-    overflow: hidden;
-    margin: 20px 0;
-  }
-  
-  /* 如果里面有图片，确保图片按比例缩放 */
-  #image-trail-container img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-  }
-
-  
-  h1.hero-title {
-    margin: 0px 0px 0px 0px !important;
-  }
-  .title {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
- 
-  .title-divider {
-    display: none;
-  }
-
- 
-  .title-sub {
-    font-size: 0.85em;
-    opacity: 0.7; 
-  }
-
-.hero-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* 让标题和段落水平居中 */
-    justify-content: center;
-    width: 100%; /* 必须占满宽度才能居中 */
-    text-align: center; /* 确保段落文字内部居中 */
-  }
-
-}

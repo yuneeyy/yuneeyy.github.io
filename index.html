@@ -15,330 +15,517 @@
 <div class="grain" aria-hidden="true"></div>
 
 <header class="site-header" data-reveal>
- 
   <a href="/" class="logo-link" onclick="window.location.reload(); return false;">
     <div class="logo">YUEN YI FOO</div>
   </a>
-  
- 
-  <a href="assets/yuenyifoo-cv.pdf" target="_blank" rel="noopener" class="nav-button">
-    <span>CV</span>
-  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="7" y1="17" x2="17" y2="7"></line>
-    <polyline points="7 7 17 7 17 17"></polyline>
-  </svg>
-  </a>
+  <div class="nav-actions">
+    <span class="scroll-percent mono" id="scrollPercent">0%</span>
+    <a href="assets/yuenyifoo-cv.pdf" target="_blank" rel="noopener" class="nav-button">
+      <span>CV</span>
+      <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="7" y1="17" x2="17" y2="7"></line>
+        <polyline points="7 7 17 7 17 17"></polyline>
+      </svg>
+    </a>
+  </div>
 </header>
-
-<!--
- <a class="wordmark" href="#top">YYF</a>
- <nav class="site-nav">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>-->
-
-
 
 <!-- ============ HERO ============ -->
 <main id="top">
-  
+
   <section class="hero" id="hero">
-    
+
     <div class="hero-copy" data-reveal>
       <h1 class="hero-title word-reveal">Designing Visual Systems That Scale</h1>
-    
+
       <div class="hero-image-frame mobile-frame">
-        <img src="images/hero-section/imagetrails_01_3x.webp" class="frame-img is-playing" alt="Featured Work">
+        <img src="images/hero-section/imagetrails_01_3x.webp" class="frame-img is-playing" alt="Featured work">
       </div>
 
       <div class="hero-meta">
-        <p class="title">YUEN YI FOO 
+        <p class="title">YUEN YI FOO
           <span class="title-divider">|</span> <span class="title-sub">SENIOR VISUAL DESIGNER</span></p>
         <p class="hero-lede">
-        Over the past 9 years, I've helped enterprise products scale through branding, websites, product UI, design systems, and production workflows.  
-        </p>
+        9 years at one company, I shaped a brand and carried it across every touchpoint it touched, my work spans branding, websites, product UI, visual design systems, and the production workflows that keep a 9 person cross functional team shipping in sync.        </p>
       </div>
-   </div>
+    </div>
+
     <div id="image-trail-container"></div>
-    <div class="scroll-down-arrow data-reveal">
-  <span>↓</span>
-</div>
-</section>
 
-
-<div id="work">
-
-
-  <!-- ============ FOOTFALLCAM: ECOSYSTEM ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
-   
-      <h2 class="word-reveal">Building an Enterprise Brand Ecosystem</h2>
-      <p class="project-copy">
-        FootfallCam needed to evolve beyond a hardware manufacturer. As low-cost
-        competitors entered the market, the business shifted towards enterprise
-        AI analytics. I led the visual transformation across websites, marketing,
-        product UI, and brand systems.
-      </p>
-    </header>
-    <div class="frame-row frame-row--2" data-reveal>
-      <figure class="frame frame--wide" data-label="footfallcam-ecosystem-01">
-        <img src="images/footfallcam-ecosystem-01.jpg" alt="FootfallCam homepage, full bleed" loading="lazy">
-      </figure>
-      <figure class="frame frame--wide" data-label="footfallcam-ecosystem-02">
-        <img src="images/footfallcam-ecosystem-02.jpg" alt="FootfallCam homepage, full bleed" loading="lazy">
-      </figure>
+    <div class="scroll-down-arrow" data-reveal>
+      <span>↓</span>
     </div>
   </section>
 
-  <!-- ============ WEBSITE EVOLUTION ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
-     
-      <h2 class="word-reveal">Website Evolution</h2>
-      <p class="project-copy">
-        Built a practical Figma component library to support faster website
-        production and more consistent frontend handoff.
-      </p>
-    </header>
-    <div class="frame-row frame-row--2" data-reveal>
-      <figure class="frame frame--wide" data-label="footfallcam-website-01">
-        <img src="images/footfallcam-website-01.jpg" alt="FootfallCam homepage, full bleed" loading="lazy">
-      </figure>
-      <figure class="frame frame--wide" data-label="footfallcam-website-02">
-        <img src="images/footfallcam-website-02.jpg" alt="FootfallCam homepage, full bleed" loading="lazy">
-      </figure>
-    </div>
 
-    <blockquote class="pull-quote" data-reveal>
-      “Every page wasn't just a redesign. It became part of a larger system
-      that repositioned the company.”
-    </blockquote>
+  <div id="work">
 
-    <figure class="frame frame--full" data-reveal data-label="footfallcam-website-03">
-      <img src="images/footfallcam-website-03.jpg" alt="Scalable layout balancing enterprise credibility with product storytelling" loading="lazy">
-      <figcaption>Built scalable layouts that balanced enterprise credibility with modern product storytelling.</figcaption>
-    </figure>
+    <!-- ============ PROJECT INDEX — fanned hover cards, revealed one by one on scroll ============ -->
+    <section class="index-section" id="index" data-reveal>
+      <p class="index-label">Index</p>
+      <div class="index-fan" id="indexFan">
 
-    <figure class="frame frame--full" data-reveal data-label="footfallcam-website-04">
-      <img src="images/footfallcam-website-04.jpg" alt="Marketing page layout system" loading="lazy">
-      <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
-    </figure>
-  </section>
+        <a class="index-card" href="#brand-refresh" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: 10px;" >
+          <div class="index-card-img"><img src="images/project-index/index_brand_refresh_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Brand Refresh</span>
+          <p class="index-card-desc">A change to the visual language the brand runs on</p>
+        </a>
+        <a class="index-card" href="#design-system" style="--card-accent: #282828; --rand-rot: 3deg; --rand-y: -5px;">
+          <div class="index-card-img"><img src="images/project-index/index_visual_design_system_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Visual Design System</span>
+          <p class="index-card-desc">Built before the problem became anyone else's to solve</p>
+        </a>
+        <a class="index-card" href="#marketing" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: 3px;">
+          <div class="index-card-img"><img src="images/project-index/index_technical_pitch_graphics_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Technical &amp; Pitch Graphics</span>
+          <p class="index-card-desc">The visuals that won the room</p>
+        </a>
+         <a class="index-card" href="#product-cycle" style="--card-accent: #ffffff;--rand-rot: 2deg; --rand-y: 8px;">
+          <div class="index-card-img"><img src="images/project-index/index_product_cycle_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Product Full Cycle</span>
+          <p class="index-card-desc">Foundation work, hardware to dashboard</p>
+        </a>
 
-  <!-- ============ MORE THAN A WEBSITE ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
+        <a class="index-card" href="#magic-mirror" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: -5px;">
+          <div class="index-card-img"><img src="images/project-index/index_interactive_experience_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Interactive Experiences</span>
+          <p class="index-card-desc">Magic Mirror, NurseryWeb, SuitMate</p>
+        </a>
+         <a class="index-card" href="#hero" style="--card-accent: #CCCCCC;--rand-rot: 4deg; --rand-y: 10px;">
+          <div class="index-card-img"><img src="images/project-index/index_ai_native_workflow_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">This Portfolio</span>
+          <p class="index-card-desc">Prototyped with AI assisted tools</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 01 · BRAND REFRESH — flowing layout, matches the Magic Mirror / NurseryWeb / SuitMate pattern ============ -->
+    <section class="project" id="brand-refresh" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Brand Refresh Across Every Touchpoint</h2>
+        <p class="project-copy">A change to the visual language the brand runs on. FootfallCam is a people counting and analytics platform trusted by 30,000+ businesses worldwide, across retail, malls, and other industries.</p>
+      </header>
+
+      <figure class="frame frame--full image-hover-wrapper" data-reveal>
+            <img src="images/brand-refresh/footfallcam_hero_image_4x.webp" 
+            alt="FootfallCam brand identity, before and after the refresh" 
+            data-caption="Before: heavy, industrial, grey-blue, hardware-era. After: a sharper business blue built for an AI-first platform." 
+            loading="lazy">
+          </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"My challenge was to reposition and upgrade the brand into something that looked world-class, when our visual identity still read as heavy, industrial, grey-blue: hardware-era, no longer matching where the product itself had already gone."</p>
+          </div>
+
       
-      <h2 class="word-reveal">More than a Website</h2>
-      <p class="project-copy">
-        Design became the bridge between business strategy and engineering
-        execution. I introduced a collaborative workflow that allowed website
-        structure, development, and visual assets to progress simultaneously,
-        reducing bottlenecks across teams.
-      </p>
-    </header>
-    <figure class="frame frame--full" data-reveal data-label="footfallcam-workflow-01">
-      <img src="images/footfallcam-workflow-01.jpg" alt="Collaborative workflow across design and engineering" loading="lazy">
-    </figure>
-  </section>
+      <figure class="frame frame--full" data-reveal>
+            <img src="images/brand-refresh/footfallcam_brand_evolution_3x.webp" 
+            alt="Competitor price-performance mapping and color psychology research behind the new palette" 
+            data-caption="Where FootfallCam sat against competitors, and the psychology behind the color that followed." 
+            loading="lazy">
+          </figure>
 
-  <!-- ============ BUILDING A DESIGN SYSTEM ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
-     
-      <h2 class="word-reveal">Building a Design System</h2>
-      <p class="project-copy">
-        Created complex visuals for sales, partner meetings, webinars, internal
-        presentations, documents, and technical product explanation.
-      </p>
-    </header>
-    <div class="frame-row frame-row--2" data-reveal>
-      <figure class="frame frame--wide" data-label="footfallcam-designsystem-01">
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame">
+              <img src="images/brand-refresh/color_psychology_in_branding_2x.webp" 
+              alt="Analytics dashboard extended from the same visual system" 
+              data-caption="The analytics dashboard, extended from the same visual system."
+              loading="lazy">
+            </figure>
+            <figure class="frame">
+              <img src="images/brand-refresh/competitive_analysis_2x.webp" 
+              alt="Sales tracker on mobile, using the same brand system" 
+              data-caption="The same system, carried through to mobile -Sales Tracker."
+              loading="lazy">
+            </figure>
+          </div>
+
+            
+      
+
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+
+
+           <div class="beat-block rt-block" data-reveal>
+            <p>"I started with color: researched competitor palettes and moved us into a sharper, more saturated business blue that stood out from the category. From there, I defined the full vibe, a clean grid layout, a white base, and a subtle, restrained UI, and applied it across every UI, not just the website."</p>
+          </div>
+
+          <figure class="frame frame--full" data-reveal data-label="footfallcam-website-04">
+            <img src="images/brand-refresh/variant_layout_3x.webp" alt="FootfallCam website, rebuilt on the new grid and color system" loading="lazy">
+            <figcaption>The website, rebuilt first, before the system extended anywhere else.</figcaption>
+          </figure>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame">
+              <img src="images/brand-refresh/footfallcam_analytics_dashboard_2x.webp" 
+              alt="Analytics dashboard extended from the same visual system" 
+              data-caption="The analytics dashboard, extended from the same visual system."
+              loading="lazy">
+            </figure>
+            <figure class="frame">
+              <img src="images/brand-refresh/footfallcam_sales_tracker_on_mobile__2x.webp" 
+              alt="Sales tracker on mobile, using the same brand system" 
+              data-caption="The same system, carried through to mobile -Sales Tracker."
+              loading="lazy">
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"That vibe carried across every touchpoint: analytics platform, documentation, packaging, product, video, exhibition materials."</p>
+          </div>
+         
+
+          <figure class="frame frame--full" data-reveal data-label="pitch-deck-template">
+            <img src="images/brand-refresh/pitch_deck_template_3x.webp" alt="Pitch deck template, reused company-wide" loading="lazy">
+            <figcaption>One pitch deck template, reused company-wide since.</figcaption>
+          </figure>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame">
+              <img src="images/brand-refresh/user_guide_2x.webp" alt="Product installation guide, brought into the same visual language" loading="lazy">
+              <figcaption>Even the installation guide follows the same visual language.</figcaption>
+            </figure>
+            <figure class="frame">
+              <iframe
+              src="https://www.youtube.com/embed/cV7Xtm5CYFQ"
+              title="FootfallCam brand system walkthrough"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+            <figcaption>A short walkthrough of the system in use.</figcaption>
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"I start every new project from scratch, building the template and standard before anyone else works from it, and I documented it in a single reference file so junior designers could stay consistent without needing me in the room. It's held for years, not months."</p>
+          </div>
+
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "I didn't just redesign it. I built a system that scales without needing me to redesign it again."
+          </blockquote>
+        </div>
+      </div>
+
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 02 · DESIGN SYSTEM ============ -->
+    <section class="project" id="design-system" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Visual Design System &amp; Workflow</h2>
+        <p class="project-copy">Built before the problem became anyone else's to solve.</p>
+      </header>
+
+      <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-01">
         <img src="images/footfallcam-designsystem-01.jpg" alt="Design system component library" loading="lazy">
+        <figcaption>Where it started: the first component library pass.</figcaption>
       </figure>
-      <figure class="frame frame--wide" data-label="footfallcam-designsystem-02">
-        <img src="images/footfallcam-designsystem-02.jpg" alt="Design system documentation" loading="lazy">
+
+      <div class="beat-block rt-block" data-reveal>
+        <p>"Website pages were growing faster than we could keep them consistent, and the team was moving to a new Figma-based workflow with nothing yet built to work from."</p>
+      </div>
+
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+
+          <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
+            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
+            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
+          </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p> "I built a Figma system, components, modules, and page layouts, from scratch, developed against real demand rather than all at once, so junior designers could build new pages directly from the modules I'd already set up."</p>
+          </div>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame" data-label="marketing-template-deck">
+              <img src="images/marketing-template-deck.jpg" alt="Pitch deck and webinar slide template" loading="lazy">
+            </figure>
+            <figure class="frame" data-label="marketing-template-doc">
+              <img src="images/marketing-template-doc.jpg" alt="Visuals used for the highest-stakes retail pitch" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"It now runs a 9 person team's weekly output: 5 pages, 2 videos, a webinar deck, blog and social, every week. I review and set the visual standard for that team myself, from junior designers to frontend, so the system stays consistent even as the people running it change."</p>
+          </div>
+
+          
+            <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
+            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
+            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
+          </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"That same approach earned trust elsewhere: after seeing it work on the website, leadership asked me to lead the same foundation-first process for FootfallCam's analytics dashboard, building the basic components so a junior designer could develop the rest from my template."</p>
+          </div>
+
+          <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
+            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
+            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
+          </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"AI-assisted workflow: At FootfallCam, frontend consumed the Figma file directly through Dev Mode rather than an exported token pipeline. I hadn't worked with token export before, so I've since started exploring it myself, including building a public component library at yuneeyy.github.io/designsystem, and I'm actively looking at where AI-assisted tools fit into how design and development work together."</p>
+          </div>
+
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "500+ pages shipped in two years. Built from scratch, with no spec to follow."
+          </blockquote>
+
+          
+        </div>
+      </div>
+
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 03 · MARKETING / TECHNICAL & PITCH GRAPHICS ============ -->
+    <section class="project" id="marketing" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Technical &amp; Pitch Graphics</h2>
+        <p class="project-copy">When something complex needed to land in a room, this was the first call.</p>
+      </header>
+
+      <figure class="frame frame--full" data-reveal data-label="footfallcam-marketing-01">
+        <img src="images/footfallcam-marketing-01.jpg" alt="Technical connection diagram" loading="lazy">
+        <figcaption>Technical / connection diagrams supporting sales and product communication.</figcaption>
       </figure>
-    </div>
 
-    <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
-      <img src="images/footfallcam-designsystem-03.jpg" alt="Reusable layout library" loading="lazy">
-      <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
-    </figure>
+      <div class="beat-block rt-block" data-reveal>
+        <p>"Product specs and connection logic were accurate, but not legible at a glance, and kept losing clients in the room."</p>
+      </div>
 
-    <blockquote class="pull-quote" data-reveal>
-      “Consistency isn't about repeating components. It's about making every
-      future decision easier.”
-    </blockquote>
-
-    <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-04">
-      <img src="images/footfallcam-designsystem-04.jpg" alt="FootfallCam's first reusable design system" loading="lazy">
-      <figcaption>Built FootfallCam's first reusable design system supporting hundreds of pages.</figcaption>
-    </figure>
-  </section>
-
-  <!-- ============ ENTERPRISE MARKETING ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
       
-      <h2 class="word-reveal">Enterprise Marketing</h2>
-      <p class="project-copy">
-        Supported hardware product development from the visual and user-facing
-        side, helping new products stay aligned with the FootfallCam product family.
-      </p>
-    </header>
-    <figure class="frame frame--full" data-reveal data-label="footfallcam-marketing-01">
-      <img src="images/footfallcam-marketing-01.jpg" alt="Enterprise sales and webinar materials" loading="lazy">
-      <figcaption>Supporting enterprise sales, webinars, product launches and technical communication.</figcaption>
-    </figure>
-  </section>
 
-  <!-- ============ DASHBOARD (MAGIC MIRROR) ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
-      
-      <h2 class="word-reveal">Dashboard</h2>
-      <p class="project-copy">
-        Worked on website revamp, UI direction, presentation materials, and
-        visual assets for an interactive kiosk product focused on immersive
-        user experiences.
-      </p>
-    </header>
-    <div class="frame-row frame-row--2" data-reveal>
-      <figure class="frame frame--wide" data-label="magicmirror-dashboard-01">
-        <img src="images/magicmirror-dashboard-01.jpg" alt="Magic Mirror kiosk interface" loading="lazy">
-      </figure>
-      <figure class="frame frame--wide" data-label="magicmirror-dashboard-02">
-        <img src="images/magicmirror-dashboard-02.jpg" alt="Magic Mirror kiosk interface" loading="lazy">
-      </figure>
-    </div>
-    <figure class="frame frame--full" data-reveal data-label="magicmirror-dashboard-03">
-      <img src="images/magicmirror-dashboard-03.jpg" alt="Analytics dashboard redesign" loading="lazy">
-      <figcaption>Redesigned the analytics dashboard to align with the company's new AI-first positioning while improving visual hierarchy and consistency.</figcaption>
-    </figure>
-  </section>
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
 
-  <!-- ============ BRAND EVOLUTION (NURSERYWEB) ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
-      
-      <h2 class="word-reveal">Brand Evolution</h2>
-      <p class="project-copy">
-        Designed logos, website layouts, and visual directions for UK nursery
-        clients, using a softer and more parent-friendly design approach.
-      </p>
-    </header>
-    <div class="frame-row frame-row--2" data-reveal>
-      <figure class="frame frame--wide" data-label="nurseryweb-brand-01">
-        <img src="images/nurseryweb-brand-01.jpg" alt="Nursery brand identity" loading="lazy">
+          <figure class="frame frame--full" data-reveal data-label="footfallcam-marketing-01">
+        <img src="images/footfallcam-marketing-01.jpg" alt="Technical connection diagram" loading="lazy">
+        <figcaption>Technical / connection diagrams supporting sales and product communication.</figcaption>
       </figure>
-      <figure class="frame frame--wide" data-label="nurseryweb-brand-02">
-        <img src="images/nurseryweb-brand-02.jpg" alt="Nursery website layout" loading="lazy">
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"Built isometric diagrams and product hero images to make it instantly readable, defined the one pitch deck template still used company-wide across every pitch since, and built the customer-story component used to present client wins."</p>
+          </div>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame" data-label="marketing-template-deck">
+              <img src="images/marketing-template-deck.jpg" alt="Pitch deck and webinar slide template" loading="lazy">
+            </figure>
+            <figure class="frame" data-label="marketing-template-doc">
+              <img src="images/marketing-template-doc.jpg" alt="Visuals used for the highest-stakes retail pitch" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"For our highest-stakes retail pitch to date, I created the technical diagrams and media assets and delegated parts of the production to the team, contributing to a winning pitch. Strategy and messaging were owned elsewhere; the visual case was mine."</p>
+          </div>
+
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "Making the complex instantly legible. That's been the job all along."
+          </blockquote>
+        </div>
+      </div>
+
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 04 · PRODUCT FULL CYCLE (new) ============ -->
+    <section class="project" id="product-cycle" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Across the Full Product Cycle</h2>
+        <p class="project-copy">From the physical hardware to the dashboard that reads its data, involved at both ends of the same product.</p>
+      </header>
+
+      <figure class="frame frame--full" data-reveal data-label="magicmirror-dashboard-03">
+        <img src="images/magicmirror-dashboard-03.jpg" alt="FootfallCam analytics dashboard" loading="lazy">
       </figure>
-    </div>
-    <blockquote class="pull-quote" data-reveal>
-      “Every touchpoint should feel like it belongs to the same product.”
-    </blockquote>
-  </section>
 
-  <!-- ============ SELECTED WORKS ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
-      
-      <h2 class="word-reveal">Selected Works</h2>
-      <p class="project-copy">
-        A wider look across logos, website layouts, and dashboard work spanning
-        the FootfallCam product family.
-      </p>
-    </header>
-    <div class="frame-grid" data-reveal>
-      <figure class="frame frame--square" data-label="selectedworks-01"><img src="images/selectedworks-01.jpg" alt="Selected work" loading="lazy"></figure>
-      <figure class="frame frame--square" data-label="selectedworks-02"><img src="images/selectedworks-02.jpg" alt="Selected work" loading="lazy"></figure>
-      <figure class="frame frame--square" data-label="selectedworks-03"><img src="images/selectedworks-03.jpg" alt="Selected work" loading="lazy"></figure>
-      <figure class="frame frame--square" data-label="selectedworks-04"><img src="images/selectedworks-04.jpg" alt="Selected work" loading="lazy"></figure>
-      <figure class="frame frame--square" data-label="selectedworks-05"><img src="images/selectedworks-05.jpg" alt="Selected work" loading="lazy"></figure>
-      <figure class="frame frame--square" data-label="selectedworks-06"><img src="images/selectedworks-06.jpg" alt="Selected work" loading="lazy"></figure>
-    </div>
-  </section>
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+          <div class="beat-block rt-block" data-reveal>
+            <p>"Defined the initial visual direction for FootfallCam's analytics dashboard after the website results caught leadership's attention, then handed off to a junior designer to continue full development."</p>
+          </div>
 
-  <!-- ============ DESIGNING FOR INTERACTION ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
-     
-      <h2 class="word-reveal">Designing for Interaction</h2>
-      <p class="project-copy">
-        Unlike websites, interactive kiosks demand immediate clarity. Every
-        interaction must be visible, intuitive, and engaging from a distance.
-      </p>
-    </header>
-    <div class="frame-row frame-row--2" data-reveal>
-      <figure class="frame frame--wide" data-label="magicmirror-interaction-01">
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame" data-label="magicmirror-dashboard-01">
+              <img src="images/magicmirror-dashboard-01.jpg" alt="Analytics dashboard, early direction" loading="lazy">
+            </figure>
+            <figure class="frame" data-label="product-forming-01">
+              <img src="images/product-forming-01.jpg" alt="Physical hardware form exploration" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"Involved in parts of FootfallCam's physical hardware too, working with engineers on sizing and material constraints and contributing to early form exploration."</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 05 · MAGIC MIRROR ============ -->
+    <section class="project" id="magic-mirror" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Designing for Interaction</h2>
+        <p class="project-copy">
+          Website, UI direction, and visual assets for an interactive kiosk product built for immediate, at-a-distance clarity.
+        </p>
+      </header>
+      <figure class="frame frame--full" data-reveal data-label="magicmirror-interaction-01">
         <img src="images/magicmirror-interaction-01.jpg" alt="Interactive kiosk in use" loading="lazy">
       </figure>
-      <figure class="frame frame--wide" data-label="magicmirror-interaction-02">
-        <img src="images/magicmirror-interaction-02.jpg" alt="Interactive kiosk UI detail" loading="lazy">
-      </figure>
-    </div>
-    <blockquote class="pull-quote" data-reveal>
-      “Every screen had one job — invite people to interact.”
-    </blockquote>
-  </section>
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
 
-  <!-- ============ DESIGNING FOR SMALL BUSINESSES ============ -->
-  <section class="project">
-    <header class="project-header" data-reveal>
+          <div class="beat-block rt-block" data-reveal>
+            <p>"Unlike websites, interactive kiosks demand immediate clarity, every interaction had to be visible, intuitive, and engaging from a distance. Redesigned the analytics dashboard to align with the company's AI-first positioning while improving visual hierarchy and consistency."
+          </p>
+          </div>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame" data-label="magicmirror-dashboard-01">
+              <img src="images/magicmirror-dashboard-01.jpg" alt="Magic Mirror kiosk interface" loading="lazy">
+            </figure>
+            <figure class="frame" data-label="magicmirror-dashboard-03">
+              <img src="images/magicmirror-dashboard-03.jpg" alt="Analytics dashboard redesign" loading="lazy">
+            </figure>
+          </div>
+          
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "Every screen had one job, invite people to interact."
+          </blockquote>
+        </div>
+      </div>
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 06 · NURSERYWEB ============ -->
+    <section class="project" id="nurseryweb" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Brand Evolution, Client by Client</h2>
+        <p class="project-copy">
+          Designed logos, websites, and visual directions for UK nursery clients, a different style for each brand, balancing personality with usability rather than repeating one visual formula.
+        </p>
+      </header>
+      <figure class="frame frame--full" data-reveal data-label="nurseryweb-brand-01">
+        <img src="images/nurseryweb-brand-01.jpg" alt="Nursery brand identity" loading="lazy">
+      </figure>
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "Every touchpoint should feel like it belongs to the same product, even when every client needs a different voice."
+          </blockquote>
+        </div>
+      </div>
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 07 · SUITMATE (FYP) ============ -->
+    <section class="project" id="suitmate" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">SuitMate</h2>
+        <p class="project-copy">
+          Final year project: a concept for a heritage tailoring brand, drawing on Southeast Asia's colonial-era tailoring trade and a family history in the craft.
+        </p>
+      </header>
+
+      <figure class="frame frame--full" data-reveal data-label="suitmate-01">
+            <img src="images/suitmate-01.jpg" alt="Suitmate final year project" loading="lazy">
+          </figure>
+
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+          
+        </div>
+      </div>
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ testing archive works ============ -->
     
-      <h2 class="word-reveal">Designing for Small Businesses</h2>
-      <p class="project-copy">
-        Created logos and websites tailored to individual UK nursery brands,
-        balancing personality with usability.
-      </p>
-    </header>
-    <div class="frame-row frame-row--2" data-reveal>
-      <figure class="frame frame--wide" data-label="nurseryweb-smallbiz-01">
-        <img src="images/nurseryweb-smallbiz-01.jpg" alt="Nursery brand website" loading="lazy">
-      </figure>
-      <figure class="frame frame--wide" data-label="nurseryweb-smallbiz-02">
-        <img src="images/nurseryweb-smallbiz-02.jpg" alt="Nursery brand logo suite" loading="lazy">
-      </figure>
+    <!--<section class="project" id="archive">
+  <header class="project-header" data-reveal>
+    <h2 class="word-reveal">Archive</h2>
+    <p class="project-copy">A collection of product cycles, interactive experiences, and client-specific solutions.</p>
+  </header>
+
+  <div class="archive-grid" data-reveal>
+    <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
+    <div class="img-wrapper">
+      <img src="images/project-index/index_brand_refresh_3x.webp" alt="Product Full Cycle">
     </div>
-  </section>
+    <div class="grid-label">04</div>
+    <h3 class="grid-title">Product Full Cycle</h3>
+  </div>
+  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
+    <div class="img-wrapper">
+      <img src="images/project-index/index_interactive_experience_3x.webp" alt="Product Full Cycle">
+    </div>
+    <div class="grid-label">04</div>
+    <h3 class="grid-title">Product Full Cycle</h3>
+  </div>
+  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
+    <div class="img-wrapper">
+      <img src="images/project-index/index_technical_pitch_graphics_3x.webp" alt="Product Full Cycle">
+    </div>
+    <div class="grid-label">04</div>
+    <h3 class="grid-title">Product Full Cycle</h3>
+  </div>
+  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
+    <div class="img-wrapper">
+      <img src="images/project-index/index_other_brand_works_3x.webp" alt="Product Full Cycle">
+    </div>
+    <div class="grid-label">04</div>
+    <h3 class="grid-title">Product Full Cycle</h3>
+  </div>
+
+  </div>
+</section>-->
 
   </div><!-- /#work -->
 
-  <blockquote class="closing-quote" data-reveal>
-    “Great design isn't just how something looks.<br>
-    It's how teams build, scale, and communicate together.”
-  </blockquote>
+  
 
 </main>
 
 <footer class="site-footer" id="contact" data-reveal>
-  <p class="eyebrow">Get in touch</p>
-  <div class="footer-links">
-    <a href="mailto:hello@yuenyifoo.com">Email</a>
-    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="assets/yuenyifoo-cv.pdf" target="_blank" rel="noopener">CV</a>
-    
-  </div>
-  <p class="footer-meta">Yuen Yi Foo — Senior Visual Designer</p>
+  <h2 class="footer-title word-reveal">Let's Connect</h2>
+  <p class="footer-body">WhatsApp me at <a href="https://wa.me/@yunee.yy" target="_blank" rel="noopener">@yunee.yy</a> or drop me an email at <a href="mailto:yuneeyyfoo@gmail.com">yuneeyyfoo@gmail.com</a>. <br>You can also find more of my earlier work on <a href="https://linkedin.com/in/yuenyifoo" target="_blank" rel="noopener">LinkedIn</a> or <a href="#" target="_blank" rel="noopener">Behance</a>, or view my <a href="assets/yuenyifoo-cv.pdf" target="_blank" rel="noopener">CV</a> here.</p>
 </footer>
 
-<!--
-<div id="scroll-indicator-container"></div>
-<script defer src="js/progressive-scroll-indicator.js"></script>
--->
+<button class="to-top" id="toTop" aria-label="Back to top">
+<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="7 12 12 7 17 12"></polyline>
+    <line x1="12" y1="18" x2="12" y2="7"></line>
+</svg></button>
 
 <script src="js/script.js"></script>
-<script defer src="js/hero-grid.js"></script>
-<script defer src="js/word-reveal.js"></script>
-<script defer src="js/image-trail.js"></script>
-<script defer src="js/mobile-frame.js"></script>
-<script defer src="js/scroll-down-arrow.js"></script>
-<script defer src="js/floating-nav.js"></script>
- 
+<div class="cursor-caption"></div>
 </body>
 </html>
-
