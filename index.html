@@ -2,530 +2,269 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yuen Yi Foo — Senior Visual Designer</title>
-<meta name="description" content="Designing visual systems that scale — portfolio of Yuen Yi Foo, Senior Visual Designer.">
+<meta name="description" content="I build the visual systems brands run on. Portfolio of Yuen Yi Foo, Senior Visual Designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--tang:#ff5b1f;--paper:#f3f1ec;--ink:#15121a;--deep:#15121a;--px:28px;--b1:#2f5bff;--b2:#6e93ff;--b3:#b3c6ff;--pink:#ff9ec4;--gold:#d9b46a;
+--display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--body:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0;overscroll-behavior:none;background:var(--deep);font-family:var(--body);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{display:flex;justify-content:center;align-items:center}
+#app{position:relative;width:100%;height:100%;overflow:hidden;user-select:none;touch-action:none}
+#bars{position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;gap:4px}
+#bars i{flex:1;height:3px;border-radius:2px;background:rgba(128,128,128,.35);overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:currentColor}
+#bars i.done b{width:100%}
+#bars i.cur b{animation:fill 7s linear forwards}
+#app.hold #bars i.cur b{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+#skip{position:absolute;z-index:6;top:calc(max(12px,env(safe-area-inset-top,0px)) + 16px);right:16px;font-size:13px;font-weight:700;color:inherit;text-decoration:none;padding:6px 2px}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:88px var(--px) 64px;visibility:hidden}
+.s.on{visibility:visible}
+.s.on .pop{animation:pop .6s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--d,0) * 110ms)}
+@keyframes pop{from{opacity:0;transform:translateY(22px)}}
+.s{background:var(--bg);color:var(--fg)}
+.blue{--bg:#2340ff;--fg:#c8f560}
+.orange{--bg:#ff5b1f;--fg:#14102b}
+.cream{--bg:#fff1dc;--fg:#14102b}
+.plum{--bg:#2a0e5c;--fg:#fff1dc}
+.lime{--bg:#c8f560;--fg:#14102b}
+.pink{--bg:#ff9ec8;--fg:#14102b}
+h1,h2,p,ul{margin:0}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em}
+h1{font-size:clamp(44px,14.5vw,68px);line-height:.96}
+h2{font-size:clamp(32px,10vw,46px);line-height:1}
+p{font-size:18px;line-height:1.45;font-weight:500;margin-top:16px;max-width:36ch}
+.small{font-size:14px;font-weight:700;letter-spacing:.02em}
+.cols{display:grid;gap:24px}
+.portrait{position:relative;width:min(56%,210px);aspect-ratio:4/5;border-radius:14px;background:#ff6a2b;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:64px;letter-spacing:-.04em;color:#14102b}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv{list-style:none;padding:0;margin-top:18px;display:grid;gap:10px;font-size:17px;font-weight:500;line-height:1.3}
+.cv b{font-weight:800}
+.chart{display:grid;gap:6px;margin-top:24px}
+.row{--rs:clamp(34px,10.5vw,52px);display:flex;align-items:baseline;gap:16px;padding:6px 0;font-size:calc(var(--rs) * var(--k,1));font-weight:800;letter-spacing:-.03em;line-height:1.05;color:inherit;text-decoration:none;transition:color .2s ease}
+.row em{font-style:normal;font-size:.62em;opacity:.55;min-width:1.2ch}
+.row:hover{color:#c8f560}
+.s.on .row{animation:pop .55s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--d) * 110ms + 150ms)}
+.tip{margin-top:20px;font-size:13px;opacity:.65}
+.lines{margin-top:22px;display:grid;gap:14px}
+.lines div{font-size:clamp(22px,6.8vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.08;padding-top:14px;border-top:2px solid currentColor}
+.go{display:inline-block;margin-top:28px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:800;font-size:18px;padding:16px 22px;border-radius:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:22px;font-weight:700;font-size:16px}
+.links a{color:inherit}
+a:focus-visible,#app:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hint{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;opacity:.6}
+.s.profile{justify-content:flex-start;padding-top:84px;padding-bottom:150px}
+.s.profile .portrait{width:min(38%,150px)}
+.stats{position:absolute;left:var(--px);right:var(--px);bottom:max(44px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:16px;border-top:1px solid currentColor}
+.stats b{display:block;font-size:clamp(22px,6.4vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.3;font-weight:500;opacity:.8}
+.s.hero{justify-content:flex-start;padding-top:96px}
+.art{position:absolute;left:0;right:0;bottom:56px;height:clamp(150px,30%,180px);overflow:hidden}
+.art .track{display:flex;height:100%;width:max-content;animation:drift 70s linear infinite}
+.art img{height:100%;aspect-ratio:16:9/4;object-fit:cover;border-radius:14px;margin-right:14px;background:rgba(21,18,26,.12)}
+#app.hold .art .track{animation-play-state:paused}
+@keyframes drift{to{transform:translateX(-50%)}}
+#fx{position:fixed;inset:-120px;z-index:500;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.2 0 0 0 -1.85' result='w'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 0 0 0 1.35' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='w'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;animation:fxmove .8s steps(1) infinite}
+@keyframes fxmove{0%{transform:translate(0,0)}20%{transform:translate(-48px,30px)}40%{transform:translate(36px,-42px)}60%{transform:translate(-30px,-54px)}80%{transform:translate(54px,36px)}}
+@media (prefers-reduced-motion:reduce){#fx{animation:none}}
+.rt{display:none}
+@media (max-width:899px){.row{align-items:center;gap:12px}.rt{display:block;flex:0 0 auto;height:1.35em;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:#2340ff}}
+#peek{position:fixed;left:0;top:0;z-index:40;width:200px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-999px,-999px);transition:opacity .2s ease;background:#2340ff;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#peek.on{opacity:1}
+#peek img{display:block;width:100%;height:100%;object-fit:cover}
+@media (hover:none){#peek{display:none}}
+#wipe{position:fixed;inset:0;z-index:50;pointer-events:none;clip-path:circle(0 at 50% 50%);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
+@media (min-width:900px){
+  :root{--px:max(64px,calc((100vw - 1200px)/2))}
+  .s{padding-top:110px;padding-bottom:80px}
+  .s.hero{padding-top:120px}
+  h1{font-size:clamp(76px,8.4vw,116px)}
+  h2{font-size:clamp(50px,5.2vw,72px)}
+  p{font-size:21px}
+  .cv{font-size:19px}
+  .cols{grid-template-columns:auto 1fr;gap:64px;align-items:center}
+  .portrait{width:280px}
+  .s.profile{justify-content:center;padding-top:110px;padding-bottom:170px}
+  .s.profile .portrait{width:240px}
+  .stats b{font-size:36px}
+  .stats span{font-size:15px}
+  .chart{max-width:1000px}
+  .row{--rs:80px;padding:8px 0}
+      .lines{max-width:760px}
+  .lines div{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.art{overflow-x:auto}.art .track{animation:none}.s.on .pop,.s.on .row,#bars i.cur b{animation:none;width:100%}#wipe{transition:none}}
+</style>
 </head>
 <body>
+<div id="wipe" aria-hidden="true"></div>
+<div id="peek" aria-hidden="true"><img alt=""></div>
+<div id="fx" aria-hidden="true"></div>
+<main id="app" tabindex="0" aria-label="Yuen Yi Foo portfolio introduction. Tap right or press the right arrow to continue.">
+<div id="bars"></div>
+<a id="skip" href="work.html">Skip to work</a>
 
-<div class="grain" aria-hidden="true"></div>
+<section class="s orange hero" data-bar="#14102b">
+  <h1 class="pop" style="--d:0">I build the visual systems brands run on.</h1>
+  <p class="pop small" style="--d:2">Yuen Yi Foo · Senior Visual Designer</p>
+  <div class="art pop" style="--d:3" aria-hidden="true"><div class="track" id="track"></div></div>
+  <div class="hint">Tap to continue</div>
+</section>
 
-<header class="site-header" data-reveal>
-  <a href="/" class="logo-link" onclick="window.location.reload(); return false;">
-    <div class="logo">YUEN YI FOO</div>
-  </a>
-  <div class="nav-actions">
-    <span class="scroll-percent mono" id="scrollPercent">0%</span>
-    <a href="assets/yuenyifoo-cv.pdf" target="_blank" rel="noopener" class="nav-button">
-      <span>CV</span>
-      <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="7" y1="17" x2="17" y2="7"></line>
-        <polyline points="7 7 17 7 17 17"></polyline>
-      </svg>
-    </a>
-  </div>
-</header>
-
-<!-- ============ HERO ============ -->
-<main id="top">
-
-  <section class="hero" id="hero">
-
-    <div class="hero-copy" data-reveal>
-      <h1 class="hero-title word-reveal">Designing Visual Systems That Scale</h1>
-
-      <div class="hero-image-frame mobile-frame">
-        <img src="images/hero-section/imagetrails_01_3x.webp" class="frame-img is-playing" alt="Featured work">
-      </div>
-
-      <div class="hero-meta">
-        <p class="title">YUEN YI FOO
-          <span class="title-divider">|</span> <span class="title-sub">SENIOR VISUAL DESIGNER</span></p>
-        <p class="hero-lede">
-        9 years at one company, I shaped a brand and carried it across every touchpoint it touched, my work spans branding, websites, product UI, visual design systems, and the production workflows that keep a 9 person cross functional team shipping in sync.        </p>
-      </div>
+<section class="s cream profile" data-bar="#14102b">
+  <div class="cols">
+    <div class="portrait pop" style="--d:0">YY<img src="images/yuenyifoo-portrait.jpeg" alt="Yuen Yi Foo" onerror="this.remove()"></div>
+    <div>
+      <h2 class="pop" style="--d:1">9 years, one brand, every touchpoint.</h2>
+      <ul class="cv">
+        <li class="pop" style="--d:2"><b>Senior Visual Designer</b>, FootfallCam</li>
+        <li class="pop" style="--d:3">Brand, websites, product UI, packaging, video</li>
+        <li class="pop" style="--d:4">Design system behind 500+ pages, run by a 9-person team</li>
+      </ul>
     </div>
-
-    <div id="image-trail-container"></div>
-
-    <div class="scroll-down-arrow" data-reveal>
-      <span>↓</span>
-    </div>
-  </section>
-
-
-  <div id="work">
-
-    <!-- ============ PROJECT INDEX — fanned hover cards, revealed one by one on scroll ============ -->
-    <section class="index-section" id="index" data-reveal>
-      <p class="index-label">Index</p>
-      <div class="index-fan" id="indexFan">
-
-        <a class="index-card" href="#brand-refresh" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: 10px;" >
-          <div class="index-card-img"><img src="images/project-index/index_brand_refresh_3x.webp" alt="" loading="lazy"></div>
-          <span class="index-card-name">Brand Refresh</span>
-          <p class="index-card-desc">A change to the visual language the brand runs on</p>
-        </a>
-        <a class="index-card" href="#design-system" style="--card-accent: #282828; --rand-rot: 3deg; --rand-y: -5px;">
-          <div class="index-card-img"><img src="images/project-index/index_visual_design_system_3x.webp" alt="" loading="lazy"></div>
-          <span class="index-card-name">Visual Design System</span>
-          <p class="index-card-desc">Built before the problem became anyone else's to solve</p>
-        </a>
-        <a class="index-card" href="#marketing" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: 3px;">
-          <div class="index-card-img"><img src="images/project-index/index_technical_pitch_graphics_3x.webp" alt="" loading="lazy"></div>
-          <span class="index-card-name">Technical &amp; Pitch Graphics</span>
-          <p class="index-card-desc">The visuals that won the room</p>
-        </a>
-         <a class="index-card" href="#product-cycle" style="--card-accent: #ffffff;--rand-rot: 2deg; --rand-y: 8px;">
-          <div class="index-card-img"><img src="images/project-index/index_product_cycle_3x.webp" alt="" loading="lazy"></div>
-          <span class="index-card-name">Product Full Cycle</span>
-          <p class="index-card-desc">Foundation work, hardware to dashboard</p>
-        </a>
-
-        <a class="index-card" href="#magic-mirror" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: -5px;">
-          <div class="index-card-img"><img src="images/project-index/index_interactive_experience_3x.webp" alt="" loading="lazy"></div>
-          <span class="index-card-name">Interactive Experiences</span>
-          <p class="index-card-desc">Magic Mirror, NurseryWeb, SuitMate</p>
-        </a>
-         <a class="index-card" href="#hero" style="--card-accent: #CCCCCC;--rand-rot: 4deg; --rand-y: 10px;">
-          <div class="index-card-img"><img src="images/project-index/index_ai_native_workflow_3x.webp" alt="" loading="lazy"></div>
-          <span class="index-card-name">This Portfolio</span>
-          <p class="index-card-desc">Prototyped with AI assisted tools</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- ============ 01 · BRAND REFRESH — flowing layout, matches the Magic Mirror / NurseryWeb / SuitMate pattern ============ -->
-    <section class="project" id="brand-refresh" data-expand data-expanded="false">
-      <header class="project-header" data-reveal>
-        <h2 class="word-reveal">Brand Refresh Across Every Touchpoint</h2>
-        <p class="project-copy">A change to the visual language the brand runs on. FootfallCam is a people counting and analytics platform trusted by 30,000+ businesses worldwide, across retail, malls, and other industries.</p>
-      </header>
-
-      <figure class="frame frame--full image-hover-wrapper" data-reveal>
-            <img src="images/brand-refresh/footfallcam_hero_image_4x.webp" 
-            alt="FootfallCam brand identity, before and after the refresh" 
-            data-caption="Before: heavy, industrial, grey-blue, hardware-era. After: a sharper business blue built for an AI-first platform." 
-            loading="lazy">
-          </figure>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"My challenge was to reposition and upgrade the brand into something that looked world-class, when our visual identity still read as heavy, industrial, grey-blue: hardware-era, no longer matching where the product itself had already gone."</p>
-          </div>
-
-      
-      <figure class="frame frame--full" data-reveal>
-            <img src="images/brand-refresh/footfallcam_brand_evolution_3x.webp" 
-            alt="Competitor price-performance mapping and color psychology research behind the new palette" 
-            data-caption="Where FootfallCam sat against competitors, and the psychology behind the color that followed." 
-            loading="lazy">
-          </figure>
-
-          <div class="frame-row frame-row--2" data-reveal>
-            <figure class="frame">
-              <img src="images/brand-refresh/color_psychology_in_branding_2x.webp" 
-              alt="Analytics dashboard extended from the same visual system" 
-              data-caption="The analytics dashboard, extended from the same visual system."
-              loading="lazy">
-            </figure>
-            <figure class="frame">
-              <img src="images/brand-refresh/competitive_analysis_2x.webp" 
-              alt="Sales tracker on mobile, using the same brand system" 
-              data-caption="The same system, carried through to mobile -Sales Tracker."
-              loading="lazy">
-            </figure>
-          </div>
-
-            
-      
-
-      <div class="project-more" data-more-panel>
-        <div class="project-more-inner">
-
-
-           <div class="beat-block rt-block" data-reveal>
-            <p>"I started with color: researched competitor palettes and moved us into a sharper, more saturated business blue that stood out from the category. From there, I defined the full vibe, a clean grid layout, a white base, and a subtle, restrained UI, and applied it across every UI, not just the website."</p>
-          </div>
-
-          <figure class="frame frame--full" data-reveal data-label="footfallcam-website-04">
-            <img src="images/brand-refresh/variant_layout_3x.webp" alt="FootfallCam website, rebuilt on the new grid and color system" loading="lazy">
-            <figcaption>The website, rebuilt first, before the system extended anywhere else.</figcaption>
-          </figure>
-
-          <div class="frame-row frame-row--2" data-reveal>
-            <figure class="frame">
-              <img src="images/brand-refresh/footfallcam_analytics_dashboard_2x.webp" 
-              alt="Analytics dashboard extended from the same visual system" 
-              data-caption="The analytics dashboard, extended from the same visual system."
-              loading="lazy">
-            </figure>
-            <figure class="frame">
-              <img src="images/brand-refresh/footfallcam_sales_tracker_on_mobile__2x.webp" 
-              alt="Sales tracker on mobile, using the same brand system" 
-              data-caption="The same system, carried through to mobile -Sales Tracker."
-              loading="lazy">
-            </figure>
-          </div>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"That vibe carried across every touchpoint: analytics platform, documentation, packaging, product, video, exhibition materials."</p>
-          </div>
-         
-
-          <figure class="frame frame--full" data-reveal data-label="pitch-deck-template">
-            <img src="images/brand-refresh/pitch_deck_template_3x.webp" alt="Pitch deck template, reused company-wide" loading="lazy">
-            <figcaption>One pitch deck template, reused company-wide since.</figcaption>
-          </figure>
-
-          <div class="frame-row frame-row--2" data-reveal>
-            <figure class="frame">
-              <img src="images/brand-refresh/user_guide_2x.webp" alt="Product installation guide, brought into the same visual language" loading="lazy">
-              <figcaption>Even the installation guide follows the same visual language.</figcaption>
-            </figure>
-            <figure class="frame">
-              <iframe
-              src="https://www.youtube.com/embed/cV7Xtm5CYFQ"
-              title="FootfallCam brand system walkthrough"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen></iframe>
-            <figcaption>A short walkthrough of the system in use.</figcaption>
-            </figure>
-          </div>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"I start every new project from scratch, building the template and standard before anyone else works from it, and I documented it in a single reference file so junior designers could stay consistent without needing me in the room. It's held for years, not months."</p>
-          </div>
-
-          <blockquote class="pull-quote side-quote rt-block" data-reveal>
-            "I didn't just redesign it. I built a system that scales without needing me to redesign it again."
-          </blockquote>
-        </div>
-      </div>
-
-      <button class="expand-btn rt-block" data-expand-trigger type="button">
-        <span class="expand-btn-label">Show full case study</span>
-        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
-    </section>
-
-    <!-- ============ 02 · DESIGN SYSTEM ============ -->
-    <section class="project" id="design-system" data-expand data-expanded="false">
-      <header class="project-header" data-reveal>
-        <h2 class="word-reveal">Visual Design System &amp; Workflow</h2>
-        <p class="project-copy">Built before the problem became anyone else's to solve.</p>
-      </header>
-
-      <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-01">
-        <img src="images/footfallcam-designsystem-01.jpg" alt="Design system component library" loading="lazy">
-        <figcaption>Where it started: the first component library pass.</figcaption>
-      </figure>
-
-      <div class="beat-block rt-block" data-reveal>
-        <p>"Website pages were growing faster than we could keep them consistent, and the team was moving to a new Figma-based workflow with nothing yet built to work from."</p>
-      </div>
-
-      <div class="project-more" data-more-panel>
-        <div class="project-more-inner">
-
-          <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
-            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
-            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
-          </figure>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p> "I built a Figma system, components, modules, and page layouts, from scratch, developed against real demand rather than all at once, so junior designers could build new pages directly from the modules I'd already set up."</p>
-          </div>
-
-          <div class="frame-row frame-row--2" data-reveal>
-            <figure class="frame" data-label="marketing-template-deck">
-              <img src="images/marketing-template-deck.jpg" alt="Pitch deck and webinar slide template" loading="lazy">
-            </figure>
-            <figure class="frame" data-label="marketing-template-doc">
-              <img src="images/marketing-template-doc.jpg" alt="Visuals used for the highest-stakes retail pitch" loading="lazy">
-            </figure>
-          </div>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"It now runs a 9 person team's weekly output: 5 pages, 2 videos, a webinar deck, blog and social, every week. I review and set the visual standard for that team myself, from junior designers to frontend, so the system stays consistent even as the people running it change."</p>
-          </div>
-
-          
-            <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
-            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
-            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
-          </figure>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"That same approach earned trust elsewhere: after seeing it work on the website, leadership asked me to lead the same foundation-first process for FootfallCam's analytics dashboard, building the basic components so a junior designer could develop the rest from my template."</p>
-          </div>
-
-          <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
-            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
-            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
-          </figure>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"AI-assisted workflow: At FootfallCam, frontend consumed the Figma file directly through Dev Mode rather than an exported token pipeline. I hadn't worked with token export before, so I've since started exploring it myself, including building a public component library at yuneeyy.github.io/designsystem, and I'm actively looking at where AI-assisted tools fit into how design and development work together."</p>
-          </div>
-
-          <blockquote class="pull-quote side-quote rt-block" data-reveal>
-            "500+ pages shipped in two years. Built from scratch, with no spec to follow."
-          </blockquote>
-
-          
-        </div>
-      </div>
-
-      <button class="expand-btn rt-block" data-expand-trigger type="button">
-        <span class="expand-btn-label">Show full case study</span>
-        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
-    </section>
-
-    <!-- ============ 03 · MARKETING / TECHNICAL & PITCH GRAPHICS ============ -->
-    <section class="project" id="marketing" data-expand data-expanded="false">
-      <header class="project-header" data-reveal>
-        <h2 class="word-reveal">Technical &amp; Pitch Graphics</h2>
-        <p class="project-copy">When something complex needed to land in a room, this was the first call.</p>
-      </header>
-
-      <figure class="frame frame--full" data-reveal data-label="footfallcam-marketing-01">
-        <img src="images/footfallcam-marketing-01.jpg" alt="Technical connection diagram" loading="lazy">
-        <figcaption>Technical / connection diagrams supporting sales and product communication.</figcaption>
-      </figure>
-
-      <div class="beat-block rt-block" data-reveal>
-        <p>"Product specs and connection logic were accurate, but not legible at a glance, and kept losing clients in the room."</p>
-      </div>
-
-      
-
-      <div class="project-more" data-more-panel>
-        <div class="project-more-inner">
-
-          <figure class="frame frame--full" data-reveal data-label="footfallcam-marketing-01">
-        <img src="images/footfallcam-marketing-01.jpg" alt="Technical connection diagram" loading="lazy">
-        <figcaption>Technical / connection diagrams supporting sales and product communication.</figcaption>
-      </figure>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"Built isometric diagrams and product hero images to make it instantly readable, defined the one pitch deck template still used company-wide across every pitch since, and built the customer-story component used to present client wins."</p>
-          </div>
-
-          <div class="frame-row frame-row--2" data-reveal>
-            <figure class="frame" data-label="marketing-template-deck">
-              <img src="images/marketing-template-deck.jpg" alt="Pitch deck and webinar slide template" loading="lazy">
-            </figure>
-            <figure class="frame" data-label="marketing-template-doc">
-              <img src="images/marketing-template-doc.jpg" alt="Visuals used for the highest-stakes retail pitch" loading="lazy">
-            </figure>
-          </div>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"For our highest-stakes retail pitch to date, I created the technical diagrams and media assets and delegated parts of the production to the team, contributing to a winning pitch. Strategy and messaging were owned elsewhere; the visual case was mine."</p>
-          </div>
-
-          <blockquote class="pull-quote side-quote rt-block" data-reveal>
-            "Making the complex instantly legible. That's been the job all along."
-          </blockquote>
-        </div>
-      </div>
-
-      <button class="expand-btn rt-block" data-expand-trigger type="button">
-        <span class="expand-btn-label">Show full case study</span>
-        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
-    </section>
-
-    <!-- ============ 04 · PRODUCT FULL CYCLE (new) ============ -->
-    <section class="project" id="product-cycle" data-expand data-expanded="false">
-      <header class="project-header" data-reveal>
-        <h2 class="word-reveal">Across the Full Product Cycle</h2>
-        <p class="project-copy">From the physical hardware to the dashboard that reads its data, involved at both ends of the same product.</p>
-      </header>
-
-      <figure class="frame frame--full" data-reveal data-label="magicmirror-dashboard-03">
-        <img src="images/magicmirror-dashboard-03.jpg" alt="FootfallCam analytics dashboard" loading="lazy">
-      </figure>
-
-      <div class="project-more" data-more-panel>
-        <div class="project-more-inner">
-          <div class="beat-block rt-block" data-reveal>
-            <p>"Defined the initial visual direction for FootfallCam's analytics dashboard after the website results caught leadership's attention, then handed off to a junior designer to continue full development."</p>
-          </div>
-
-          <div class="frame-row frame-row--2" data-reveal>
-            <figure class="frame" data-label="magicmirror-dashboard-01">
-              <img src="images/magicmirror-dashboard-01.jpg" alt="Analytics dashboard, early direction" loading="lazy">
-            </figure>
-            <figure class="frame" data-label="product-forming-01">
-              <img src="images/product-forming-01.jpg" alt="Physical hardware form exploration" loading="lazy">
-            </figure>
-          </div>
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"Involved in parts of FootfallCam's physical hardware too, working with engineers on sizing and material constraints and contributing to early form exploration."</p>
-          </div>
-        </div>
-      </div>
-
-      <button class="expand-btn rt-block" data-expand-trigger type="button">
-        <span class="expand-btn-label">Show full case study</span>
-        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
-    </section>
-
-    <!-- ============ 05 · MAGIC MIRROR ============ -->
-    <section class="project" id="magic-mirror" data-expand data-expanded="false">
-      <header class="project-header" data-reveal>
-        <h2 class="word-reveal">Designing for Interaction</h2>
-        <p class="project-copy">
-          Website, UI direction, and visual assets for an interactive kiosk product built for immediate, at-a-distance clarity.
-        </p>
-      </header>
-      <figure class="frame frame--full" data-reveal data-label="magicmirror-interaction-01">
-        <img src="images/magicmirror-interaction-01.jpg" alt="Interactive kiosk in use" loading="lazy">
-      </figure>
-      <div class="project-more" data-more-panel>
-        <div class="project-more-inner">
-
-          <div class="beat-block rt-block" data-reveal>
-            <p>"Unlike websites, interactive kiosks demand immediate clarity, every interaction had to be visible, intuitive, and engaging from a distance. Redesigned the analytics dashboard to align with the company's AI-first positioning while improving visual hierarchy and consistency."
-          </p>
-          </div>
-
-          <div class="frame-row frame-row--2" data-reveal>
-            <figure class="frame" data-label="magicmirror-dashboard-01">
-              <img src="images/magicmirror-dashboard-01.jpg" alt="Magic Mirror kiosk interface" loading="lazy">
-            </figure>
-            <figure class="frame" data-label="magicmirror-dashboard-03">
-              <img src="images/magicmirror-dashboard-03.jpg" alt="Analytics dashboard redesign" loading="lazy">
-            </figure>
-          </div>
-          
-          <blockquote class="pull-quote side-quote rt-block" data-reveal>
-            "Every screen had one job, invite people to interact."
-          </blockquote>
-        </div>
-      </div>
-      <button class="expand-btn rt-block" data-expand-trigger type="button">
-        <span class="expand-btn-label">Show full case study</span>
-        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
-    </section>
-
-    <!-- ============ 06 · NURSERYWEB ============ -->
-    <section class="project" id="nurseryweb" data-expand data-expanded="false">
-      <header class="project-header" data-reveal>
-        <h2 class="word-reveal">Brand Evolution, Client by Client</h2>
-        <p class="project-copy">
-          Designed logos, websites, and visual directions for UK nursery clients, a different style for each brand, balancing personality with usability rather than repeating one visual formula.
-        </p>
-      </header>
-      <figure class="frame frame--full" data-reveal data-label="nurseryweb-brand-01">
-        <img src="images/nurseryweb-brand-01.jpg" alt="Nursery brand identity" loading="lazy">
-      </figure>
-      <div class="project-more" data-more-panel>
-        <div class="project-more-inner">
-          <blockquote class="pull-quote side-quote rt-block" data-reveal>
-            "Every touchpoint should feel like it belongs to the same product, even when every client needs a different voice."
-          </blockquote>
-        </div>
-      </div>
-      <button class="expand-btn rt-block" data-expand-trigger type="button">
-        <span class="expand-btn-label">Show full case study</span>
-        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
-    </section>
-
-    <!-- ============ 07 · SUITMATE (FYP) ============ -->
-    <section class="project" id="suitmate" data-expand data-expanded="false">
-      <header class="project-header" data-reveal>
-        <h2 class="word-reveal">SuitMate</h2>
-        <p class="project-copy">
-          Final year project: a concept for a heritage tailoring brand, drawing on Southeast Asia's colonial-era tailoring trade and a family history in the craft.
-        </p>
-      </header>
-
-      <figure class="frame frame--full" data-reveal data-label="suitmate-01">
-            <img src="images/suitmate-01.jpg" alt="Suitmate final year project" loading="lazy">
-          </figure>
-
-      <div class="project-more" data-more-panel>
-        <div class="project-more-inner">
-          
-        </div>
-      </div>
-      <button class="expand-btn rt-block" data-expand-trigger type="button">
-        <span class="expand-btn-label">Show full case study</span>
-        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </button>
-    </section>
-
-    <!-- ============ testing archive works ============ -->
-    
-    <!--<section class="project" id="archive">
-  <header class="project-header" data-reveal>
-    <h2 class="word-reveal">Archive</h2>
-    <p class="project-copy">A collection of product cycles, interactive experiences, and client-specific solutions.</p>
-  </header>
-
-  <div class="archive-grid" data-reveal>
-    <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
-    <div class="img-wrapper">
-      <img src="images/project-index/index_brand_refresh_3x.webp" alt="Product Full Cycle">
-    </div>
-    <div class="grid-label">04</div>
-    <h3 class="grid-title">Product Full Cycle</h3>
   </div>
-  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
-    <div class="img-wrapper">
-      <img src="images/project-index/index_interactive_experience_3x.webp" alt="Product Full Cycle">
-    </div>
-    <div class="grid-label">04</div>
-    <h3 class="grid-title">Product Full Cycle</h3>
+  <div class="stats pop" style="--d:5">
+    <div><b>500+</b><span>pages shipped within 2 years</span></div>
+    <div><b>9+</b><span>people led, multi-functional team</span></div>
+    <div><b>30,000+</b><span>businesses served by the brand</span></div>
   </div>
-  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
-    <div class="img-wrapper">
-      <img src="images/project-index/index_technical_pitch_graphics_3x.webp" alt="Product Full Cycle">
-    </div>
-    <div class="grid-label">04</div>
-    <h3 class="grid-title">Product Full Cycle</h3>
+</section>
+
+<section class="s plum" data-bar="#fff1dc">
+  <h2 class="pop" style="--d:0">Where I made the most impact</h2>
+  <div class="chart">
+    <a class="row" href="work.html#brand-refresh" data-c="#2340ff" style="--d:0;--k:1"><em>1</em>Brand refresh</a>
+    <a class="row" href="work.html#design-system" data-c="#c8f560" style="--d:1;--k:.84"><em>2</em>Visual design system</a>
+    <a class="row" href="work.html#marketing" data-c="#ff9ec8" style="--d:2;--k:.72"><em>3</em>Technical &amp; pitch graphics</a>
+    <a class="row" href="work.html#product-cycle" data-c="#ff6a2b" style="--d:3;--k:.62"><em>4</em>Product &amp; dashboard UI</a>
+    <a class="row" href="work.html#magic-mirror" data-c="#fff1dc" style="--d:4;--k:.54"><em>5</em>Interactive &amp; side projects</a>
   </div>
-  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
-    <div class="img-wrapper">
-      <img src="images/project-index/index_other_brand_works_3x.webp" alt="Product Full Cycle">
-    </div>
-    <div class="grid-label">04</div>
-    <h3 class="grid-title">Product Full Cycle</h3>
+  <p class="tip">Tap a line to open that case study.</p>
+</section>
+
+<section class="s lime" data-bar="#14102b">
+  <h2 class="pop" style="--d:0">What sets me apart</h2>
+  <div class="lines">
+    <div class="pop" style="--d:1">Brand, UI and systems, all by one designer.</div>
+    <div class="pop" style="--d:2">Built so a team ships without me in the room.</div>
+    <div class="pop" style="--d:3">From the hardware to the dashboard that reads its data.</div>
   </div>
+</section>
 
+<section class="s pink" data-bar="#14102b">
+  <h2 class="pop" style="--d:0">On AI</h2>
+  <p class="pop" style="--d:1">AI changes how fast things get made. It doesn’t decide what’s worth making.</p>
+  <p class="pop" style="--d:2">I’ve spent 9 years setting that standard, and I’m learning the tools that speed it up. This page was art-directed by me and built with AI assistance.</p>
+</section>
+
+<section class="s blue" data-bar="#c8f560">
+  <h1 class="pop" style="--d:0">Now see the work.</h1>
+  <div class="pop" style="--d:2"><a class="go" href="work.html">Open the case studies</a></div>
+  <div class="links pop" style="--d:3">
+    <a href="mailto:yuneeyyfoo@gmail.com">Email</a>
+    <a href="https://wa.me/@yunee.yy">WhatsApp</a>
+    <a href="https://linkedin.com/in/yuenyifoo">LinkedIn</a>
+    <a href="assets/yuenyifoo-cv.pdf">CV</a>
   </div>
-</section>-->
-
-  </div><!-- /#work -->
-
-  
-
+</section>
 </main>
 
-<footer class="site-footer" id="contact" data-reveal>
-  <h2 class="footer-title word-reveal">Let's Connect</h2>
-  <p class="footer-body">WhatsApp me at <a href="https://wa.me/@yunee.yy" target="_blank" rel="noopener">@yunee.yy</a> or drop me an email at <a href="mailto:yuneeyyfoo@gmail.com">yuneeyyfoo@gmail.com</a>. <br>You can also find more of my earlier work on <a href="https://linkedin.com/in/yuenyifoo" target="_blank" rel="noopener">LinkedIn</a> or <a href="#" target="_blank" rel="noopener">Behance</a>, or view my <a href="assets/yuenyifoo-cv.pdf" target="_blank" rel="noopener">CV</a> here.</p>
-</footer>
-
-<button class="to-top" id="toTop" aria-label="Back to top">
-<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="7 12 12 7 17 12"></polyline>
-    <line x1="12" y1="18" x2="12" y2="7"></line>
-</svg></button>
-
-<script src="js/script.js"></script>
-<div class="cursor-caption"></div>
+<script>
+(function(){
+  var app=document.getElementById('app'),bars=document.getElementById('bars'),skip=document.getElementById('skip'),wipe=document.getElementById('wipe'),
+      sl=[].slice.call(document.querySelectorAll('.s')),i=-1,t0=0,
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sl.forEach(function(){bars.appendChild(document.createElement('i')).appendChild(document.createElement('b'))});
+  var bs=[].slice.call(bars.children);
+  function go(n){
+    if(n<0||n>=sl.length||n===i)return;
+    i=n;
+    sl.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    bs.forEach(function(b,k){b.className=k<i?'done':(k===i?(i===sl.length-1?'done':'cur'):'')});
+    bars.style.color=skip.style.color=sl[i].dataset.bar;
+    skip.style.display=i===sl.length-1?'none':'';
+  }
+  bs.forEach(function(b){b.addEventListener('animationend',function(){if(b.classList.contains('cur'))go(i+1)})});
+  app.addEventListener('pointerdown',function(){t0=Date.now();app.classList.add('hold')});
+  function rel(){app.classList.remove('hold')}
+  app.addEventListener('pointerup',rel);app.addEventListener('pointercancel',rel);
+  var swiped=false;
+  app.addEventListener('click',function(e){
+    if(swiped){swiped=false;return}
+    var row=e.target.closest('a.row');
+    if(row){
+      if(reduce)return;
+      e.preventDefault();
+      wipe.style.transition='none';wipe.style.background=row.dataset.c;
+      wipe.style.clipPath='circle(0 at '+e.clientX+'px '+e.clientY+'px)';
+      void wipe.offsetWidth;
+      wipe.style.transition='';
+      wipe.style.clipPath='circle(150% at '+e.clientX+'px '+e.clientY+'px)';
+      setTimeout(function(){location.href=row.href},480);
+      return;
+    }
+    if(e.target.closest('a')||Date.now()-t0>300)return;
+    var r=app.getBoundingClientRect();
+    go(e.clientX-r.left<r.width/3?i-1:i+1);
+  });
+  window.addEventListener('pageshow',function(e){if(e.persisted){wipe.style.transition='none';wipe.style.clipPath='circle(0 at 50% 50%)'}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')go(i+1);
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp')go(i-1);
+  });
+  var busy=false,tm;
+  window.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)<6)return;
+    clearTimeout(tm);tm=setTimeout(function(){busy=false},200);
+    if(busy)return;busy=true;go(i+(e.deltaY>0?1:-1));
+  },{passive:true});
+  var sx=0,sy=0;
+  app.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  app.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy,ax=Math.abs(dx),ay=Math.abs(dy);
+    if(Math.max(ax,ay)<50)return;
+    swiped=true;setTimeout(function(){swiped=false},350);
+    go(i+((ay>ax?dy:dx)<0?1:-1));
+  },{passive:true});
+  (function(){var h='',k,f,t=document.getElementById('track');
+    for(k=1;k<=14;k++){f=('0'+k).slice(-2);h+='<img src="images/hero-section/imagetrails_'+f+'_3x.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">'}
+    t.innerHTML=h+h;})();
+  // hover a title on the impact slide to preview its thumbnail
+  (function(){
+    var T={'brand-refresh':'brand_refresh','design-system':'visual_design_system','marketing':'technical_pitch_graphics','product-cycle':'product_cycle','magic-mirror':'interactive_experience'},
+        peek=document.getElementById('peek'),pi=peek.firstChild,tx=0,ty=0,cx=0,cy=0,raf=0,on=false;
+    function frame(){
+      cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;
+      peek.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px) rotate(-4deg)';
+      raf=on||Math.abs(tx-cx)>.5||Math.abs(ty-cy)>.5?requestAnimationFrame(frame):0;
+    }
+    function move(e){
+      var w=peek.offsetWidth,h=peek.offsetHeight,x=e.clientX+28,y=e.clientY-h/2;
+      if(x+w>window.innerWidth-12)x=e.clientX-w-28;
+      y=Math.max(12,Math.min(window.innerHeight-h-12,y));
+      tx=x;ty=y;if(!raf)raf=requestAnimationFrame(frame);
+    }
+    [].forEach.call(document.querySelectorAll('a.row'),function(a){
+      var id=a.getAttribute('href').split('#')[1],f=T[id];if(!f)return;
+      var im=document.createElement('img');im.className='rt';im.alt='';im.loading='lazy';im.src='images/project-index/index_'+f+'_3x.webp';im.onerror=function(){im.remove()};
+      a.insertBefore(im,a.querySelector('em').nextSibling);
+      a.addEventListener('mouseenter',function(e){
+        pi.src='images/project-index/index_'+f+'_3x.webp';pi.onerror=function(){peek.classList.remove('on')};
+        if(!on){cx=tx=e.clientX+28;cy=ty=e.clientY-100}
+        on=true;peek.classList.add('on');move(e);
+      });
+      a.addEventListener('mousemove',move);
+      a.addEventListener('mouseleave',function(){on=false;peek.classList.remove('on')});
+    });
+  })();
+  go(0);
+})();
+</script>
 </body>
 </html>

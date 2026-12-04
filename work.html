@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuen Yi Foo — Senior Visual Designer</title>
+<meta name="description" content="Designing visual systems that scale — portfolio of Yuen Yi Foo, Senior Visual Designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   YUEN YI FOO — PORTFOLIO
+   Design tokens
+   ========================================================================== */
+:root{
+  --bg:            #e9e9e9;
+  --bg-raised:     #101113;
+  --surface:       #1B1C1E;
+  --surface-line:  #2E3033;
+  --text:          #191919;
+  --text-muted:    #212121;
+  --text-faint:    #5C5E62;
+  --accent:        #3b3b3b;
+  --accent-dim:    rgba(143,183,255,.14);
+  --accent-line:   rgba(143,183,255,.35);
+
+  --display: 'Instrument Serif', ui-sans-serif, sans-serif;
+  --body:    'Inter', ui-sans-serif, sans-serif;
+  --mono:    'Inter', ui-monospace, monospace;
+
+  --container: 100%;
+  --gutter: clamp(20px, 5vw, 64px);
+  --radius: 2px;
+}
+
+/* ==========================================================================
+   Reset / base
+   ========================================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+
+body{
+  margin:0;
+  padding-top:74px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+}
+
+a{ color:inherit; }
+h1,h2{ font-family:var(--display); margin:0; letter-spacing:0.01em; -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;}
+img{ display:block; max-width:100%; }
+
+/* subtle film-grain overlay for atmosphere */
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:50;
+  opacity:.035; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Header / Nav
+   Frosted-glass bar that only picks up a background once the page scrolls
+   (see floating-nav.js, which toggles .is-scrolled).
+   ========================================================================== */
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  height:60px;
+  padding:0 var(--gutter);
+  background:transparent;
+  transition:all .5s cubic-bezier(.16,1,.3,1);
+}
+
+.logo-link{
+  font-size:clamp(14px, 1.6vw, 16px);
+  font-weight:600;
+  display:flex;
+  text-decoration:none;
+  color:var(--text);
+  padding:0px;
+  border-radius:4px;
+  transition:background .3s ease;
+}
+.logo-link:hover{ color:var(--text-faint); }
+
+.nav-actions{
+  display:flex; align-items:center; gap:10px;
+}
+.scroll-percent{
+  font-family:var(--mono);
+  font-size: clamp(14px, 1.6vw, 16px); 
+  color:var(--text-muted);
+  min-width:2.6em; text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.nav-button{
+  display:flex; align-items:center; gap:2px;
+  padding:8px 12px;
+  text-decoration:none;
+  color:var(--text);
+  font-family:var(--mono);
+  font-size:clamp(14px, 1.6vw, 16px);
+  border-radius:4px;
+  transition:background .3s ease;
+}
+.nav-button:hover{ color:var(--text-faint); }
+
+.arrow-icon{
+  width:20px; height:20px;
+  stroke:var(--text);
+  transition:transform .3s cubic-bezier(.16,1,.3,1);
+}
+.nav-button:hover .arrow-icon{ transform:translateX(3px); color:var(--text-faint)}
+
+/* ==========================================================================
+   Reveal-on-scroll
+   ========================================================================== */
+[data-reveal]{
+  opacity:0; transform:translateY(24px);
+  transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+}
+[data-reveal].is-visible{ opacity:1; transform:translateY(0); }
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero{
+  position:relative;
+  overflow:hidden;
+  max-width:var(--container); margin:0 auto;
+  padding: clamp(48px,10vh,80px) var(--gutter) clamp(40px,8vh,80px);
+  display:grid; gap:clamp(24px,5vw,64px);
+  justify-items:center; align-items:center;
+  min-height:100dvh;
+  scroll-margin-top:0;
+}
+
+.hero-copy{
+  display:flex; flex-direction:column; align-items:center;
+  text-align:center;
+  min-height:100%;
+  max-width:52rem;
+  margin:0 auto;
+  position:relative; z-index:1;
+}
+
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff81 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-title{
+  font-size:clamp(48px, 6.6vw, 72px);
+  font-weight:300; line-height:1; color:var(--text); letter-spacing:-.04em;
+  text-align:center;
+  margin: clamp(32px, 15vh, 80px) auto clamp(32px, 15vh, 400px);
+  max-width:50rem;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+}
+
+.hero-lede{
+  font-size:clamp(14px, 1.6vw, 16px);
+  line-height:1.4;
+  text-align:center;
+  max-width:34rem;
+  margin:0 auto;
+  font-weight:300;
+  color:var(--text-muted);
+}
+
+.hero-meta{
+  margin-top:auto;
+  margin-bottom:clamp(32px, 15vh, 82px);
+  display:flex; flex-direction:column; align-items:center;
+
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+}
+
+/* fires after the word-reveal title finishes animating */
+.is-visible .hero-meta,
+[data-reveal].is-visible .hero-meta{
+  opacity:1 !important;
+  transform:translateY(0) !important;
+  transition-delay:.9s !important;
+}
+
+.title{
+  font-size:clamp(14px, 1.6vw, 16px);
+  font-weight:600;
+  margin-top:auto;
+  margin-bottom:5px;
+}
+.title-divider{ margin:0 10px; opacity:.4; font-weight:200; }
+.title-sub{ font-weight:300; }
+
+/* ==========================================================================
+   Scroll down arrow indicator
+   ========================================================================== */
+.scroll-down-arrow{
+  position:absolute; bottom:60px; left:50%;
+  transform:translateX(-50%);
+  color:var(--text); font-size:24px; opacity:.6;
+  animation:bounce 2s infinite ease-in-out;
+}
+@keyframes bounce{
+  0%, 100%{ transform:translateY(0) translateX(-50%); }
+  50%{ transform:translateY(-10px) translateX(-50%); }
+}
+
+
+/* ==========================================================================
+   Word-reveal animation (used on .word-reveal headings)
+   ========================================================================== */
+.word-reveal{ display:block; }
+.word-reveal .word-space{ display:inline-block; }
+.word-reveal .word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(35px);
+}
+
+[data-reveal].is-visible .word-reveal .word,
+.word-reveal.is-visible .word{
+  animation:revealWordPerfect .9s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(var(--word-index) * 0.08s) !important;
+}
+
+@keyframes revealWordPerfect{
+  0%{ opacity:0; transform:translateY(35px); }
+  30%{ opacity:0; }
+  100%{ opacity:1; transform:translateY(0); }
+}
+
+/* ==========================================================================
+   Image trail (desktop cursor interaction — see image-trail.js)
+   ========================================================================== */
+#image-trail-container{
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:9999;
+}
+
+.trail-image{
+  position:fixed; left:0; top:0;
+  width:clamp(140px, 15vw, 220px);
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:var(--radius);
+
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.4);
+  transition:transform .6s cubic-bezier(.16,1,.3,1), opacity .5s cubic-bezier(.16,1,.3,1);
+}
+.trail-image.is-active{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+.trail-image.is-fading{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(1.05);
+  transition:transform .4s ease, opacity .4s ease;
+}
+
+/* ==========================================================================
+   Mobile hero frame (touch/narrow-screen cursor-trail fallback — see mobile-frame.js)
+   ========================================================================== */
+.hero-image-frame{ display:none; }
+
+@media (max-width: 1200px){
+  .trail-image{ display:none !important; }
+
+  .hero-image-frame{
+    display:block !important;
+    position:relative;
+    width:100%; max-width:480px;
+    aspect-ratio:16/9;
+    margin:40px auto;
+    overflow:hidden;
+    border-radius:var(--radius, 12px);
+    box-shadow:none !important;
+    background-color:#0b0b0b;
+  }
+  .hero-image-frame::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(0,0,0,.2) 0%, transparent 40%);
+    z-index:4; pointer-events:none;
+  }
+
+  .frame-img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    opacity:0; z-index:1;
+    transition:opacity .6s ease-in-out;
+  }
+  .frame-img.is-playing{ opacity:1 !important; z-index:3; }
+  .frame-img.was-playing{ opacity:1 !important; z-index:2; transition:none !important; }
+
+  h1.hero-title{ margin:24px 0 !important; }
+}
+
+/* ==========================================================================
+   Project sections
+   ========================================================================== */
+.project{
+  max-width:var(--container); margin:0 auto;
+  padding: clamp(56px,9vh,96px) var(--gutter);
+  border-top:none;
+  scroll-margin-top:90px;
+}
+.project-header{ max-width:90ch; margin-bottom:clamp(28px,5vh,48px); }
+.project-header h2{
+  font-size:clamp(40px, 4.8vw, 60px); font-weight:400; margin-bottom:14px;
+  line-height:1; color:var(--text); letter-spacing:-.04em;
+}
+.project-copy{ color:var(--text-muted); font-size:clamp(15px,1.5vw,17px); max-width:58ch; }
+
+/* ==========================================================================
+   Image frames — the signature system
+   Grey placeholder = an artboard, styled after a design-tool selection frame.
+   Corner brackets + a mono layer-name tag stay visible whether or not a
+   real image has loaded, so the composition always reads as "annotated".
+
+   Every frame is 16:9 by default — full-width, or inside a 2/3/4-column
+   row, the ratio never changes, only the column count does. That's what
+   keeps the grid feeling like one consistent system instead of a mix of
+   different crop shapes.
+   ========================================================================== */
+.frame{
+  position:relative;
+  margin:0;
+  background:var(--surface);
+  border:none;
+  border-radius:var(--radius);
+  overflow:hidden;
+  aspect-ratio:16/9;
+  isolation:isolate;
+  z-index:1;
+}
+.frame img, .frame iframe{
+  width:100%; height:100%; object-fit:cover;
+  transform:scale(1.01);
+  filter:saturate(.96);
+  transition:transform .7s cubic-bezier(.22,1,.36,1), filter .5s ease;
+  border:0;
+}
+.frame:hover img{ transform:scale(1.045); filter:saturate(1.05); }
+
+.frame::before,.frame::after,
+.frame > figcaption{ pointer-events:none; }
+
+/* corner brackets */
+.frame::before{
+  content:''; position:absolute; inset:10px; z-index:2;
+  opacity:0; transition:opacity .4s ease;
+}
+.frame:hover::before{ opacity:1; }
+
+/* Layer-name tag removed site-wide — data-label attributes stay in the
+   markup (harmless) but no longer render a visible corner tag on images. */
+
+/* placeholder state: no image found -> onerror adds .frame--empty */
+.frame--empty{
+  background:
+    repeating-linear-gradient(135deg, var(--surface) 0 12px, var(--bg-raised) 12px 24px);
+}
+.frame--empty img{ opacity:0; }
+.frame--empty::after{
+  content: "drop image → " attr(data-label) ".jpg";
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  z-index:2;
+  font-family:var(--mono); font-size:12px; letter-spacing:.02em;
+  color:var(--text-muted);
+  text-align:center;
+  white-space:nowrap;
+}
+
+figure.frame{ display:block; }
+figure.frame figcaption{
+  background:none; padding:0;
+  margin-top:10px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  line-height:1.5;
+  letter-spacing:.01em;
+  color:var(--text-muted);
+  text-align:left;
+  max-width:56ch;
+}
+
+/* Optional shape variants — opt in only, the default everywhere else
+   (full-width and every row) stays 16:9. */
+.frame--square{ aspect-ratio:1/1; }
+.frame--vertical{ aspect-ratio:3/8; }
+
+/* Full-width single frame — same 16:9 as everything else, just spans the
+   whole row on its own. */
+.frame--full{ aspect-ratio:16/9; margin-bottom:14px; max-width:100%; height: auto;}
+.frame--full + .frame--full{ margin-top:32px; }
+
+/* ==========================================================================
+   Frame rows — 2 / 3 / 4 columns, every child frame stays 16:9. Pick the
+   column count for the row; don't add aspect-ratio modifiers to children.
+   ========================================================================== */
+.frame-row{ display:grid; gap:clamp(8px,2vw,16px); margin-bottom:32px; }
+.frame-row--2{ grid-template-columns:repeat(2, 1fr); }
+.frame-row--3{ grid-template-columns:repeat(3, 1fr); }
+.frame-row--4{ grid-template-columns:repeat(4, 1fr); }
+
+@media (max-width: 860px){
+ .frame--full{max-width: 100% !important;} 
+}
+
+/* ==========================================================================
+   Quotes
+   ========================================================================== */
+.pull-quote{
+  margin: clamp(40px, 6vh, 64px) 0;
+  max-width:100%;
+  font-family: var(--display);
+  font-weight:500;
+  font-size:clamp(20px, 2.8vw, 30px);
+  line-height:1.4;
+  color:var(--text);
+}
+
+/* Shared "breathing room" mechanism — pushes any block to the right side
+   of the container with a constrained width, used for both pull-quotes and
+   beat-block paragraphs so the whole case study can share the same rhythm.
+   Text inside reads normally left-to-right; only the box's position moves
+   right, not the text alignment itself. */
+.rt-block{
+  max-width: 50%;
+  margin-left: auto;
+  margin-right: 0;
+  text-align: left;
+}
+@media (max-width: 1200px){
+  .beat-block,
+  .rt-block,
+  .beat-block.rt-block,
+  .side-quote.rt-block {
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .expand-btn.rt-block {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Right-aligned quote, sitting in open whitespace between two full-bleed
+   frames — the Pentagram move. Composes with .rt-block for the alignment
+   mechanics; this class only carries the quote's own type treatment. */
+.side-quote{
+  margin: clamp(64px, 10vh, 120px) 0;
+  font-family: var(--display);
+  font-weight:500;
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.4;
+  color: var(--text);
+}
+
+@media (max-width: 760px){
+  .side-quote{
+    margin: clamp(40px, 8vh, 64px) 0;
+  }
+}
+
+/* .side-quote's own "margin: X 0" shorthand resets margin-left/right to 0,
+   which would cancel .rt-block's margin-left:auto push — same issue as
+   .beat-block had. This combined selector has higher specificity than
+   .side-quote alone, so the right-push wins regardless of source order. */
+.side-quote.rt-block{
+  margin-left:auto;
+  margin-right:0;
+}
+
+.closing-quote{
+  max-width:var(--container); margin:0 auto; padding: clamp(80px,14vh,140px) var(--gutter);
+  font-family:var(--display); font-weight:400; text-align:left;
+  font-size:clamp(24px,4.4vw,46px); line-height:1.3; color:var(--text);
+}
+
+/* ==========================================================================
+   Footer
+   footer-title intentionally reuses hero-title's exact font attributes
+   (family, size clamp, weight, letter-spacing) so the close of the page
+   echoes the open.
+   ========================================================================== */
+.site-footer{
+  padding:clamp(48px,8vh,80px) var(--gutter) 48px;
+  text-align:left; 
+  margin-top: 200px;
+  margin-bottom:60px;
+}
+.footer-title{
+  font-family:var(--display);
+  font-size:clamp(40px, 4.8vw, 60px);
+  font-weight:300;
+  line-height:1;
+  color:var(--text);
+  letter-spacing:-.04em;
+  margin:0 0 14px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+}
+.footer-body{
+  font-size:17px; line-height:1.6; color:var(--text-muted);
+  max-width:70ch; margin:0 0 14px;
+}
+.footer-body a{
+  color:var(--text); text-decoration:none; 
+  border-bottom:1px solid var(--surface-line);
+  padding-bottom:1px; transition:border-color .25s ease, color .25s ease;
+}
+.footer-body a:hover{ color:var(--accent); border-color:var(--accent); }
+
+/* ==========================================================================
+   Focus visibility
+   ========================================================================== */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--accent); outline-offset:3px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 860px){
+  .hero{
+    min-height:calc(100dvh - 80px);
+    padding-top:40px; padding-bottom:40px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  h1.hero-title{ margin:0 !important; }
+
+  .title{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .title-divider{ display:none; }
+  .title-sub{ font-size:.85em; opacity:.7; }
+
+  .hero-meta{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    width:100%; text-align:center;
+  }
+
+  #image-trail-container{
+    max-height:300px; overflow:hidden; margin:20px 0;
+  }
+  #image-trail-container img{ width:100%; height:auto; object-fit:contain; }
+
+  .frame-row--2{ grid-template-columns:1fr; }
+  .frame-row--3{ grid-template-columns:repeat(2,1fr); }
+  .frame-row--4{ grid-template-columns:repeat(2,1fr); }
+}
+
+@media (max-width: 480px){
+  .site-header{ padding:0 var(--gutter); }
+  body{ padding-top:64px; }
+  .frame-row--3{ grid-template-columns:1fr; }
+  .frame-row--4{ grid-template-columns:1fr; }
+  .frame::after{ font-size:9px; }
+}
+
+
+
+
+/* ==========================================================================
+   Project index — fanned hover cards
+   Cards overlap in a row; hovering one lifts it forward and reveals its
+   description, while its neighbours shift aside to make room. Uses the
+   same frame / corner-bracket / mono-tag language as the case-study frames
+   so it reads as part of the same system, not a bolted-on widget.
+   ========================================================================== */
+.index-section{
+  max-width:var(--container); margin:100px auto; margin-bottom: 200px;
+  padding: clamp(48px,8vh,80px) var(--gutter);
+}
+.index-label{
+  font-family:var(--mono); font-size:12px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--text-faint);
+  margin:0 0 40px;
+}
+.index-fan{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:20px 0 8px;
+}
+.index-card{
+  --rot:0deg; --push:0px; --lift:0px; --scale:1; --reveal-y:36px; --reveal-o:0;
+  position:relative;
+  width:226px;
+  min-height:292px;
+  background:var(--surface);
+  border:none;
+  border-radius:none;
+  padding:16px;
+  overflow: hidden;
+  margin-left:-20px;
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--text);
+  flex-shrink:0;
+  transform-origin:bottom center;
+  opacity: var(--reveal-o);
+  transform: translateY(calc(var(--lift) + var(--rand-y, 0px) + var(--reveal-y))) translateX(var(--push)) rotate(var(--rand-rot, 0deg)) scale(var(--scale));
+  filter: brightness(0.95);
+  transition: filter 0.5s ease, transform 0.6s cubic-bezier(.22,1,.36,1), box-shadow 0.4s ease, opacity 0.6s ease;
+  box-shadow:0 10px 30px rgba(0, 0, 0, 0.3);
+  display:flex; flex-direction:column;
+  isolation:isolate;
+  justify-content: flex-end;
+}
+.index-card:first-child{ margin-left:0; }
+
+
+.index-card.is-active::before{ opacity:1; }
+
+
+
+.index-card-img{
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; 
+  z-index: 1;    
+  background: none;
+}
+.index-card-img img{
+  width:100%; height:100%; object-fit:cover;
+  transition:filter .3s ease;
+}
+.index-card.is-active .index-card-img img{ filter:saturate(1.05); }
+
+.index-card-name{
+  font-family:var(--display); font-size:28px; font-weight:thin;
+  color:var(--text); margin:12px 0 8px; line-height:1;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-smooth: always;
+  position: relative;
+  z-index: 2; 
+  color: #ffffff;
+  margin: 0;
+  transition: margin-bottom 0.3s ease;
+  color: var(--card-accent);
+}
+
+
+.index-card-desc{
+  font-family:var(--body); 
+  font-size:12.5px; 
+  color:var(--text-muted);
+  line-height:1.2; 
+  margin:0;
+  height: 0; 
+  overflow: hidden;
+  opacity:0; 
+  transition: opacity .3s ease, height 0.3s ease, margin-top 0.3s ease, transform 0.3s ease;
+  transform: translateY(10px); 
+  z-index: 2;
+  position: relative;
+  color: var(--card-accent);
+}
+
+.index-card.is-active .index-card-desc{ 
+  opacity:1; 
+  transform:translateY(0); 
+  height: auto; 
+  margin-top: 8px;
+}
+
+.index-card.is-active .index-card-name {
+  margin-bottom: 4px;
+}
+
+.index-card.is-active {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+  z-index: 10; 
+}
+
+.index-fan:hover .index-card {
+  filter: contrast(0.5) saturate(0) brightness(1.2) opacity(0.9);
+}
+
+.index-fan .index-card:hover {
+  filter: brightness(1) saturate(1.1); 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+  transform: translateY(calc(var(--lift) + var(--rand-y, 0px) - 20px)) scale(1.05); 
+  z-index: 10;
+}
+
+
+
+@media (max-width:900px){
+  .index-fan{
+    flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch; justify-content:flex-start; gap:14px;
+    padding:12px 4px 20px; scrollbar-width:none;
+  }
+  .index-fan::-webkit-scrollbar{ display:none; }
+  .index-card{
+    margin-left:0 !important; flex:0 0 74%; max-width:250px;
+    scroll-snap-align:center; transform:none !important;
+    opacity:1 !important;
+    box-shadow:none  !important;
+    filter: brightness(1)!important;
+  }
+.index-card-desc {
+    opacity: 1 !important; 
+    transform: translateY(0) !important;
+    margin-top: 8px !important;
+    transition: none !important; 
+  }
+  .index-card .index-card-desc {
+    opacity: 1 !important; 
+    transform: translateY(0) !important;
+    height: auto !important; 
+    margin-top: 8px !important;
+  }
+.index-section{
+  max-width:var(--container); margin:0px auto!important; }
+
+.index-card.is-active .index-card-img img {
+  filter: saturate(1.05) brightness(1); 
+}
+.index-card-name {
+    margin-bottom: 8px !important;
+  }
+}
+/* ==========================================================================
+   Case study beat blocks — Problem / Decision / Result labels used inside
+   the flowing .project layout (see .frame-row / .frame--full above them).
+   ========================================================================== */
+.beat-block{
+  max-width:50%;
+  margin:0 0 40px;
+  display: block;
+}
+
+.beat-block p{ margin:60px 0; font-size:24px; line-height:1.35; color:var(--text-muted); font-weight:500; }
+
+/* .beat-block sets its own margin (0 0 40px), which resets margin-left/
+   right to 0 and would otherwise cancel .rt-block's margin-left:auto push.
+   This combined selector has higher specificity than .beat-block alone,
+   so it wins regardless of source order and actually pushes the box right. */
+.beat-block.rt-block{
+  margin-left:auto;
+  margin-right:0;
+  max-width:50%;
+}
+
+/* ==========================================================================
+   Expandable case studies — every .project has a short preview visible by
+   default. Clicking .expand-btn reveals the rest via a CSS grid-rows
+   collapse (no JS height calc needed). Because the button sits in the DOM
+   *after* .project-more, it naturally ends up at the true end of the
+   section once expanded, and back near the preview when collapsed.
+   ========================================================================== */
+.project-more{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1);
+}
+.project-more-inner{
+  overflow:hidden;
+  min-height:0;
+}
+.project-more-inner > .frame-row,
+.project-more-inner > .frame--full{ margin-top:24px; }
+.project-more-inner > .beat-block:first-child{ margin-top:8px; }
+.project[data-expanded="true"] .project-more{
+  grid-template-rows:1fr;
+}
+
+.expand-btn{
+  cursor:pointer;
+  appearance:none;
+  background:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono); 
+  font-size:clamp(14px, 1.6vw, 16px);
+  color:var(--text-muted);
+  border:2px solid var(--surface-line);
+  border-radius:var(--radius);
+  padding:10px 16px;
+  margin:24px 0 0;
+  transition:border-color .2s ease, color .2s ease;
+}
+.expand-btn:hover{ border-color:var(--accent); color:var(--text); }
+
+/* .expand-btn's own margin shorthand (24px 0 0) resets margin-left/right
+   to 0, same conflict as .beat-block and .side-quote had. Also: margin-
+   left:auto doesn't reliably push an inline-flex box (spec resolves auto
+   margins to 0 for inline-level elements) — switching to block-level flex
+   with a content-hugging width makes the auto margin actually take effect,
+   aligning the button flush right under the quote/beat-block column. */
+.expand-btn.rt-block{
+  display:flex;
+  width:max-content;
+  margin-left:auto;
+  margin-right:0;
+}
+.expand-btn .arrow-icon{
+  width:14px; height:14px;
+  stroke:currentColor;
+  transition:transform .3s cubic-bezier(.16,1,.3,1);
+}
+.project[data-expanded="true"] .expand-btn .arrow-icon{ transform:rotate(180deg); }
+
+/* ==========================================================================
+   Back to top
+   ========================================================================== */
+.to-top{
+  position:fixed; right:24px; bottom:24px;
+  width:46px; height:46px; border-radius:50%;
+  background:#1b1b1f; border:2px solid var(--surface-line);
+  stroke:var(--text);
+  color:var(--text); font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; z-index:200;
+  opacity:0; transform:translateY(8px); pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease, border-color .2s ease, color .2s ease;
+}
+.to-top.show{ opacity:1; transform:none; pointer-events:auto; }
+.to-top:hover{ border-color:var(--accent); color:var(--accent); }
+
+
+/* ==========================================================================
+   archive section
+   ========================================================================== */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+  gap:16px;
+}
+
+.img-wrapper {
+  width: 100%;
+  margin-bottom: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  transition: transform 0.5s ease;
+}
+
+.grid-item {
+  padding: 0px; 
+  border-bottom: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.grid-item:hover .img-wrapper img {
+  transform: scale(1.05); /* 增加 hover 动效 */
+}
+
+.grid-title{
+  font-family:var(--body);
+  font-size:clamp(18px, 1.6vw, 24px);
+  color:var(--body);
+}
+
+.grid-desc{
+  font-family:var(--body);
+  font-size:clamp(14px, 1.6vw, 16px);
+  color:var(--text-muted);
+
+}
+@media (max-width: 1024px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 425px) {
+  .archive-grid {
+    grid-template-columns: 1fr;
+    gap: 30px; 
+  }
+
+  .grid-item {
+
+    border-bottom: 1px solid var(--ink);
+  }
+}
+
+
+/* Theme override — load AFTER style.css. Matches the story page (index.html). */
+:root{
+  --bg:#0a0a0b; --bg-raised:#0a0a0b; --surface:#17171a; --surface-line:#2a2a2f;
+  --text:#f3f1ec; --text-muted:#d5d1dc; --text-faint:#8f8a9a;
+  --accent:#ff5b1f; --accent-dim:rgba(255,91,31,.14); --accent-line:rgba(255,91,31,.4);
+  --display:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
+  --body:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
+  --mono:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
+}
+body{font-weight:500}
+.logo,.nav-button{font-weight:800}
+.hero-title,.footer-title,.project-header h2,.index-card-name{
+  font-weight:800; letter-spacing:-.035em; line-height:.98;
+}
+.hero-title{font-size:clamp(42px,6vw,68px)}
+.project-header h2,.footer-title{font-size:clamp(36px,4.4vw,54px)}
+.index-card-name{font-size:26px}
+.title-sub,.title-divider{font-weight:600}
+.pull-quote,.side-quote,.closing-quote{font-weight:700; letter-spacing:-.02em; line-height:1.18}
+.closing-quote{font-size:clamp(26px,4.2vw,44px)}
+.expand-btn{font-weight:700}
+.to-top:hover,.footer-body a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---- same margins as the story page ---- */
+:root{--gutter:28px}
+@media (min-width:900px){:root{--gutter:max(64px,calc((100vw - 1200px)/2))}}
+/* ---- prominent buttons on the dark page ---- */
+.expand-btn{background:#f3f1ec;color:#0a0a0b;border:0;border-radius:14px;padding:16px 26px;font-weight:800;font-size:clamp(15px,1.6vw,18px);margin-top:32px;transition:background .2s ease,transform .2s ease}
+.expand-btn:hover{background:#ff5b1f;color:#0a0a0b;transform:translateY(-2px)}
+.nav-actions .nav-button{border:2px solid #f3f1ec;border-radius:14px;padding:8px 16px;font-weight:800}
+.nav-actions .nav-button:hover{background:#f3f1ec;color:#0a0a0b}
+.nav-actions .nav-button:first-of-type{background:#ff5b1f;border-color:#ff5b1f;color:#0a0a0b}
+.nav-actions .nav-button:first-of-type:hover{background:#f3f1ec;border-color:#f3f1ec}
+.nav-actions .nav-button:hover .arrow-icon{stroke:#0a0a0b}
+.nav-actions .nav-button .arrow-icon{stroke:currentColor}
+/* ===== card mode: the work page works like the story ===== */
+body.cards{overflow:hidden;background:#0a0a0b}
+body.cards .site-header,body.cards .site-footer,body.cards .to-top,body.cards .index-section,body.cards #scrollPercent{display:none!important}
+body.cards .project{display:none}
+body.cards .project.open{display:block;position:fixed;inset:0;z-index:300;overflow-y:auto;padding-top:96px}
+body.cards .project.open .expand-btn{display:none}
+#cards{position:fixed;inset:0;z-index:10;overflow:hidden;touch-action:pan-x pan-y;--px:28px}
+#cards .c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:88px var(--px) 64px;visibility:hidden;background:var(--bg);color:var(--fg)}
+#cards .c.on{visibility:visible}
+#cards .c.on .pop{animation:cpop .6s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--d,0) * 110ms)}
+@keyframes cpop{from{opacity:0;transform:translateY(22px)}}
+#cbars{position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;gap:4px}
+#cbars i{flex:1;height:3px;border-radius:2px;background:rgba(128,128,128,.35);overflow:hidden}
+#cbars i b{display:block;height:100%;width:0;background:currentColor}
+#cbars i.done b{width:100%}
+#cstory{position:absolute;z-index:6;top:calc(max(12px,env(safe-area-inset-top,0px)) + 16px);right:16px;font-size:13px;font-weight:700;color:inherit;text-decoration:none;padding:6px 2px}
+#cards h1,#cards h2{margin:0;font-weight:800;letter-spacing:-.035em;line-height:.98}
+#cards h1{font-size:clamp(44px,14.5vw,68px)}
+#cards h2{font-size:clamp(32px,10vw,46px)}
+#cards .ctitle{font-size:clamp(36px,11vw,56px);max-width:16ch}
+#cards p{font-size:18px;line-height:1.45;font-weight:500;margin:16px 0 0;max-width:40ch}
+#cards p.small{font-size:14px;font-weight:700;letter-spacing:.02em;margin:0 0 14px;opacity:.8}
+#cards .go{display:inline-block;align-self:flex-start;margin-top:28px;background:var(--fg);color:var(--bg);border:0;text-decoration:none;font:800 18px var(--body);padding:16px 22px;border-radius:14px;cursor:pointer}
+#cards .go:hover{filter:brightness(1.1)}
+#cards .links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:22px;font-weight:700;font-size:16px}
+#cards .links a{color:inherit}
+.clist{display:grid;margin-top:20px}
+.crow{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-top:1px solid rgba(255,241,220,.25);font-size:clamp(20px,5.6vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:inherit;text-decoration:none;transition:color .2s ease}
+.crow em{font-style:normal;font-size:.62em;opacity:.55;min-width:1.2ch}
+.crow:hover{color:#c8f560}
+#cards a:focus-visible,#cards button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hrow{position:relative;display:flex;gap:16px;margin:28px calc(var(--px) * -1) 0;padding:14px 0 18px var(--px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:var(--px);touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.hrow::after{content:"";flex:0 0 calc(var(--px) - 16px)}
+.hrow::-webkit-scrollbar{display:none}
+.tile{flex:0 0 auto;width:clamp(128px,38vw,170px);color:inherit;text-decoration:none;scroll-snap-align:start;transition:transform .25s ease}
+.tile:nth-child(even){margin-top:22px}
+.tile:hover{transform:translateY(-6px)}
+.tf{display:block;aspect-ratio:3/4;border-radius:14px;background:var(--tc);overflow:hidden}
+.tf img{display:block;width:100%;height:100%;object-fit:cover}
+.tn{display:block;margin-top:10px;font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.01em}
+.tn em{display:block;font-style:normal;font-size:12px;opacity:.6;margin-bottom:2px}
+@media (min-width:900px){.tile{width:clamp(130px,10.6vw,160px)}.tn{font-size:16px}}
+@media (max-width:899px){
+  .hrow{--tw:min(72vw,340px,calc((100svh - 330px) * .75));margin-top:22px;padding-left:calc((100vw - var(--tw)) / 2);scroll-snap-type:x mandatory;scroll-padding:0}
+  .hrow::after{flex-basis:calc((100vw - var(--tw)) / 2 - 16px)}
+  .tile{width:var(--tw);scroll-snap-align:center}
+  .tile:nth-child(even){margin-top:0}
+}
+.dots{display:flex;justify-content:center;align-items:center;gap:10px;height:12px;margin-top:14px}
+.dots[hidden]{display:none}
+.dot{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:#fff;opacity:.35;cursor:pointer;transition:transform .25s ease,opacity .25s ease}
+.dot.on{opacity:1;transform:scale(1.4)}
+.dot:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.cfoot{margin-top:clamp(56px,10vh,110px);padding-top:28px;border-top:1px solid rgba(243,241,236,.2)}
+.cnext{display:block;color:inherit;text-decoration:none}
+.cnext span.cl{display:block;font-size:13px;opacity:.65;margin-bottom:8px;font-weight:700}
+.cnext strong,.cfoot strong{display:block;font-size:clamp(30px,5.4vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1;transition:color .2s ease}
+.cnext:hover strong{color:#ff5b1f}
+.cnimg{display:block;position:relative;margin-top:22px;max-width:760px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--tc,#17171a)}
+.cnimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.cnext:hover .cnimg img{transform:scale(1.04)}
+.cfoot .links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-weight:700;font-size:17px}
+.cfoot .links a{color:inherit}
+#cdetail,#cprog{position:fixed;z-index:320;top:max(14px,env(safe-area-inset-top,0px));display:none;height:44px;align-items:center;justify-content:center;background:rgba(10,10,11,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:0;border-radius:999px;color:#f3f1ec;cursor:pointer}
+#cdetail{right:var(--gutter);width:44px;padding:0}
+#cdetail svg{width:18px;height:18px;display:block}
+#cprog{left:var(--gutter);padding:0 16px;font:800 14px var(--body);font-variant-numeric:tabular-nums;cursor:default}
+body.detail #cdetail,body.detail #cprog{display:flex}
+body.detail #cards{visibility:hidden}
+@media (min-width:900px){
+  #cards{--px:max(64px,calc((100vw - 1200px)/2))}
+  #cards .c{padding-top:110px;padding-bottom:80px}
+  #cards h1{font-size:clamp(76px,8.4vw,116px)}
+  #cards h2{font-size:clamp(50px,5.2vw,72px)}
+  #cards .ctitle{font-size:clamp(56px,6.4vw,92px)}
+  #cards p{font-size:21px}
+  .crow{font-size:32px;padding:12px 0}
+  #cards .go{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){#cards .c.on .pop{animation:none}}
+/* one corner radius for every image, video and embed */
+:root{--radius:14px}
+.project img,.project video,.project iframe,.frame,.img-wrapper,.grid-item{border-radius:14px}
+.frame,.img-wrapper{overflow:hidden}
+.hrow{cursor:grab}
+.hrow.drag{cursor:grabbing;scroll-snap-type:none}
+.hrow *{user-select:none;-webkit-user-drag:none}
+#fx{position:fixed;inset:-120px;z-index:500;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.2 0 0 0 -1.85' result='w'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 0 0 0 1.35' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='w'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;animation:fxmove .8s steps(1) infinite}
+@keyframes fxmove{0%{transform:translate(0,0)}20%{transform:translate(-48px,30px)}40%{transform:translate(36px,-42px)}60%{transform:translate(-30px,-54px)}80%{transform:translate(54px,36px)}}
+@media (prefers-reduced-motion:reduce){#fx{animation:none}}
+.grain{display:none}
+html{background:#0a0a0b}
+#work{padding-top:clamp(72px,10vh,110px)}
+/* ---- Matched to the story page: big heavy headings, one colour mark per project, no boxes ---- */
+.project-header{max-width:90ch;margin-bottom:clamp(28px,5vh,56px);padding:0;background:none;border-radius:0}
+.project-header h2{font-size:clamp(40px,7vw,96px);line-height:.96;max-width:18ch;margin-bottom:20px}
+.project-header .project-copy{font-size:clamp(16px,1.6vw,20px);max-width:52ch}
+/* each case study sits on the same black; a soft coloured glow and grain give it its own mood, and fade out before the edges so sections blend */
+.project{--text:#f3f1ec;--text-muted:#d5d1dc;--text-faint:#8f8a9a;color:var(--text);
+  background:radial-gradient(90% 60% at 88% 0%,color-mix(in srgb,var(--glow) 34%,transparent),transparent 70%),
+    radial-gradient(70% 50% at 0% 100%,color-mix(in srgb,var(--glow) 16%,transparent),transparent 70%),
+    linear-gradient(180deg,var(--base,#0a0a0b),#0a0a0b 85%)}
+#brand-refresh{--base:#0b1650;--glow:#2340ff}
+#design-system{--base:#18230c;--glow:#c8f560}
+#marketing{--base:#2c0f24;--glow:#ff9ec8}
+#product-cycle{--base:#2e1306;--glow:#ff6a2b}
+#magic-mirror{--base:#2a2112;--glow:#fff1dc}
+#nurseryweb{--base:#0e1c4a;--glow:#2340ff}
+#suitmate{--base:#25093f;--glow:#9a6bff}
+.index-label{font-size:clamp(34px,5vw,60px);font-weight:800;letter-spacing:-.035em;text-transform:none;color:var(--text);margin:0 0 32px}
+.expand-btn{font-weight:700}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<header class="site-header" data-reveal>
+  <a href="index.html" class="logo-link">
+    <div class="logo">YUEN YI FOO</div>
+  </a>
+  <div class="nav-actions">
+    <a href="index.html" class="nav-button"><span>My story</span></a>
+    <span class="scroll-percent mono" id="scrollPercent">0%</span>
+    <a href="assets/yuenyifoo-cv.pdf" target="_blank" rel="noopener" class="nav-button">
+      <span>CV</span>
+      <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="7" y1="17" x2="17" y2="7"></line>
+        <polyline points="7 7 17 7 17 17"></polyline>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+
+  
+
+
+  <div id="work">
+
+    <!-- ============ PROJECT INDEX — fanned hover cards, revealed one by one on scroll ============ -->
+    <section class="index-section" id="index" data-reveal>
+      <p class="index-label">Index</p>
+      <div class="index-fan" id="indexFan">
+
+        <a class="index-card" href="#brand-refresh" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: 10px;" >
+          <div class="index-card-img"><img src="images/project-index/index_brand_refresh_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Brand Refresh</span>
+          <p class="index-card-desc">A change to the visual language the brand runs on</p>
+        </a>
+        <a class="index-card" href="#design-system" style="--card-accent: #282828; --rand-rot: 3deg; --rand-y: -5px;">
+          <div class="index-card-img"><img src="images/project-index/index_visual_design_system_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Visual Design System</span>
+          <p class="index-card-desc">Built before the problem became anyone else's to solve</p>
+        </a>
+        <a class="index-card" href="#marketing" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: 3px;">
+          <div class="index-card-img"><img src="images/project-index/index_technical_pitch_graphics_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Technical &amp; Pitch Graphics</span>
+          <p class="index-card-desc">The visuals that won the room</p>
+        </a>
+         <a class="index-card" href="#product-cycle" style="--card-accent: #ffffff;--rand-rot: 2deg; --rand-y: 8px;">
+          <div class="index-card-img"><img src="images/project-index/index_product_cycle_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Product Full Cycle</span>
+          <p class="index-card-desc">Foundation work, hardware to dashboard</p>
+        </a>
+
+        <a class="index-card" href="#magic-mirror" style="--card-accent: #ffffff;--rand-rot: -4deg; --rand-y: -5px;">
+          <div class="index-card-img"><img src="images/project-index/index_interactive_experience_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">Interactive Experiences</span>
+          <p class="index-card-desc">Magic Mirror, NurseryWeb, SuitMate</p>
+        </a>
+         <a class="index-card" href="index.html" style="--card-accent: #CCCCCC;--rand-rot: 4deg; --rand-y: 10px;">
+          <div class="index-card-img"><img src="images/project-index/index_ai_native_workflow_3x.webp" alt="" loading="lazy"></div>
+          <span class="index-card-name">This Portfolio</span>
+          <p class="index-card-desc">Prototyped with AI assisted tools</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 01 · BRAND REFRESH — flowing layout, matches the Magic Mirror / NurseryWeb / SuitMate pattern ============ -->
+    <section class="project" id="brand-refresh" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Brand Refresh Across Every Touchpoint</h2>
+        <p class="project-copy">A change to the visual language the brand runs on. FootfallCam is a people counting and analytics platform trusted by 30,000+ businesses worldwide, across retail, malls, and other industries.</p>
+      </header>
+
+      <figure class="frame frame--full image-hover-wrapper" data-reveal>
+            <img src="images/brand-refresh/footfallcam_hero_image_4x.webp" 
+            alt="FootfallCam brand identity, before and after the refresh" 
+            data-caption="Before: heavy, industrial, grey-blue, hardware-era. After: a sharper business blue built for an AI-first platform." 
+            loading="lazy">
+          </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"My challenge was to reposition and upgrade the brand into something that looked world-class, when our visual identity still read as heavy, industrial, grey-blue: hardware-era, no longer matching where the product itself had already gone."</p>
+          </div>
+
+      
+      <figure class="frame frame--full" data-reveal>
+            <img src="images/brand-refresh/footfallcam_brand_evolution_3x.webp" 
+            alt="Competitor price-performance mapping and color psychology research behind the new palette" 
+            data-caption="Where FootfallCam sat against competitors, and the psychology behind the color that followed." 
+            loading="lazy">
+          </figure>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame">
+              <img src="images/brand-refresh/color_psychology_in_branding_2x.webp" 
+              alt="Analytics dashboard extended from the same visual system" 
+              data-caption="The analytics dashboard, extended from the same visual system."
+              loading="lazy">
+            </figure>
+            <figure class="frame">
+              <img src="images/brand-refresh/competitive_analysis_2x.webp" 
+              alt="Sales tracker on mobile, using the same brand system" 
+              data-caption="The same system, carried through to mobile -Sales Tracker."
+              loading="lazy">
+            </figure>
+          </div>
+
+            
+      
+
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+
+
+           <div class="beat-block rt-block" data-reveal>
+            <p>"I started with color: researched competitor palettes and moved us into a sharper, more saturated business blue that stood out from the category. From there, I defined the full vibe, a clean grid layout, a white base, and a subtle, restrained UI, and applied it across every UI, not just the website."</p>
+          </div>
+
+          <figure class="frame frame--full" data-reveal data-label="footfallcam-website-04">
+            <img src="images/brand-refresh/variant_layout_3x.webp" alt="FootfallCam website, rebuilt on the new grid and color system" loading="lazy">
+            <figcaption>The website, rebuilt first, before the system extended anywhere else.</figcaption>
+          </figure>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame">
+              <img src="images/brand-refresh/footfallcam_analytics_dashboard_2x.webp" 
+              alt="Analytics dashboard extended from the same visual system" 
+              data-caption="The analytics dashboard, extended from the same visual system."
+              loading="lazy">
+            </figure>
+            <figure class="frame">
+              <img src="images/brand-refresh/footfallcam_sales_tracker_on_mobile__2x.webp" 
+              alt="Sales tracker on mobile, using the same brand system" 
+              data-caption="The same system, carried through to mobile -Sales Tracker."
+              loading="lazy">
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"That vibe carried across every touchpoint: analytics platform, documentation, packaging, product, video, exhibition materials."</p>
+          </div>
+         
+
+          <figure class="frame frame--full" data-reveal data-label="pitch-deck-template">
+            <img src="images/brand-refresh/pitch_deck_template_3x.webp" alt="Pitch deck template, reused company-wide" loading="lazy">
+            <figcaption>One pitch deck template, reused company-wide since.</figcaption>
+          </figure>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame">
+              <img src="images/brand-refresh/user_guide_2x.webp" alt="Product installation guide, brought into the same visual language" loading="lazy">
+              <figcaption>Even the installation guide follows the same visual language.</figcaption>
+            </figure>
+            <figure class="frame">
+              <iframe
+              src="https://www.youtube.com/embed/cV7Xtm5CYFQ"
+              title="FootfallCam brand system walkthrough"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+            <figcaption>A short walkthrough of the system in use.</figcaption>
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"I start every new project from scratch, building the template and standard before anyone else works from it, and I documented it in a single reference file so junior designers could stay consistent without needing me in the room. It's held for years, not months."</p>
+          </div>
+
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "I didn't just redesign it. I built a system that scales without needing me to redesign it again."
+          </blockquote>
+        </div>
+      </div>
+
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 02 · DESIGN SYSTEM ============ -->
+    <section class="project" id="design-system" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Visual Design System &amp; Workflow</h2>
+        <p class="project-copy">Built before the problem became anyone else's to solve.</p>
+      </header>
+
+      <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-01">
+        <img src="images/footfallcam-designsystem-01.jpg" alt="Design system component library" loading="lazy">
+        <figcaption>Where it started: the first component library pass.</figcaption>
+      </figure>
+
+      <div class="beat-block rt-block" data-reveal>
+        <p>"Website pages were growing faster than we could keep them consistent, and the team was moving to a new Figma-based workflow with nothing yet built to work from."</p>
+      </div>
+
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+
+          <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
+            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
+            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
+          </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p> "I built a Figma system, components, modules, and page layouts, from scratch, developed against real demand rather than all at once, so junior designers could build new pages directly from the modules I'd already set up."</p>
+          </div>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame" data-label="marketing-template-deck">
+              <img src="images/marketing-template-deck.jpg" alt="Pitch deck and webinar slide template" loading="lazy">
+            </figure>
+            <figure class="frame" data-label="marketing-template-doc">
+              <img src="images/marketing-template-doc.jpg" alt="Visuals used for the highest-stakes retail pitch" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"It now runs a 9 person team's weekly output: 5 pages, 2 videos, a webinar deck, blog and social, every week. I review and set the visual standard for that team myself, from junior designers to frontend, so the system stays consistent even as the people running it change."</p>
+          </div>
+
+          
+            <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
+            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
+            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
+          </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"That same approach earned trust elsewhere: after seeing it work on the website, leadership asked me to lead the same foundation-first process for FootfallCam's analytics dashboard, building the basic components so a junior designer could develop the rest from my template."</p>
+          </div>
+
+          <figure class="frame frame--full" data-reveal data-label="footfallcam-designsystem-03">
+            <img src="images/footfallcam-designsystem-03.jpg" alt="A growing library of reusable layouts" loading="lazy">
+            <figcaption>A growing library of reusable layouts supporting hundreds of marketing pages.</figcaption>
+          </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"AI-assisted workflow: At FootfallCam, frontend consumed the Figma file directly through Dev Mode rather than an exported token pipeline. I hadn't worked with token export before, so I've since started exploring it myself, including building a public component library at yuneeyy.github.io/designsystem, and I'm actively looking at where AI-assisted tools fit into how design and development work together."</p>
+          </div>
+
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "500+ pages shipped in two years. Built from scratch, with no spec to follow."
+          </blockquote>
+
+          
+        </div>
+      </div>
+
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 03 · MARKETING / TECHNICAL & PITCH GRAPHICS ============ -->
+    <section class="project" id="marketing" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Technical &amp; Pitch Graphics</h2>
+        <p class="project-copy">When something complex needed to land in a room, this was the first call.</p>
+      </header>
+
+      <figure class="frame frame--full" data-reveal data-label="footfallcam-marketing-01">
+        <img src="images/footfallcam-marketing-01.jpg" alt="Technical connection diagram" loading="lazy">
+        <figcaption>Technical / connection diagrams supporting sales and product communication.</figcaption>
+      </figure>
+
+      <div class="beat-block rt-block" data-reveal>
+        <p>"Product specs and connection logic were accurate, but not legible at a glance, and kept losing clients in the room."</p>
+      </div>
+
+      
+
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+
+          <figure class="frame frame--full" data-reveal data-label="footfallcam-marketing-01">
+        <img src="images/footfallcam-marketing-01.jpg" alt="Technical connection diagram" loading="lazy">
+        <figcaption>Technical / connection diagrams supporting sales and product communication.</figcaption>
+      </figure>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"Built isometric diagrams and product hero images to make it instantly readable, defined the one pitch deck template still used company-wide across every pitch since, and built the customer-story component used to present client wins."</p>
+          </div>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame" data-label="marketing-template-deck">
+              <img src="images/marketing-template-deck.jpg" alt="Pitch deck and webinar slide template" loading="lazy">
+            </figure>
+            <figure class="frame" data-label="marketing-template-doc">
+              <img src="images/marketing-template-doc.jpg" alt="Visuals used for the highest-stakes retail pitch" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"For our highest-stakes retail pitch to date, I created the technical diagrams and media assets and delegated parts of the production to the team, contributing to a winning pitch. Strategy and messaging were owned elsewhere; the visual case was mine."</p>
+          </div>
+
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "Making the complex instantly legible. That's been the job all along."
+          </blockquote>
+        </div>
+      </div>
+
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 04 · PRODUCT FULL CYCLE (new) ============ -->
+    <section class="project" id="product-cycle" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Across the Full Product Cycle</h2>
+        <p class="project-copy">From the physical hardware to the dashboard that reads its data, involved at both ends of the same product.</p>
+      </header>
+
+      <figure class="frame frame--full" data-reveal data-label="magicmirror-dashboard-03">
+        <img src="images/magicmirror-dashboard-03.jpg" alt="FootfallCam analytics dashboard" loading="lazy">
+      </figure>
+
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+          <div class="beat-block rt-block" data-reveal>
+            <p>"Defined the initial visual direction for FootfallCam's analytics dashboard after the website results caught leadership's attention, then handed off to a junior designer to continue full development."</p>
+          </div>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame" data-label="magicmirror-dashboard-01">
+              <img src="images/magicmirror-dashboard-01.jpg" alt="Analytics dashboard, early direction" loading="lazy">
+            </figure>
+            <figure class="frame" data-label="product-forming-01">
+              <img src="images/product-forming-01.jpg" alt="Physical hardware form exploration" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"Involved in parts of FootfallCam's physical hardware too, working with engineers on sizing and material constraints and contributing to early form exploration."</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 05 · MAGIC MIRROR ============ -->
+    <section class="project" id="magic-mirror" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Designing for Interaction</h2>
+        <p class="project-copy">
+          Website, UI direction, and visual assets for an interactive kiosk product built for immediate, at-a-distance clarity.
+        </p>
+      </header>
+      <figure class="frame frame--full" data-reveal data-label="magicmirror-interaction-01">
+        <img src="images/magicmirror-interaction-01.jpg" alt="Interactive kiosk in use" loading="lazy">
+      </figure>
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+
+          <div class="beat-block rt-block" data-reveal>
+            <p>"Unlike websites, interactive kiosks demand immediate clarity, every interaction had to be visible, intuitive, and engaging from a distance. Redesigned the analytics dashboard to align with the company's AI-first positioning while improving visual hierarchy and consistency."
+          </p>
+          </div>
+
+          <div class="frame-row frame-row--2" data-reveal>
+            <figure class="frame" data-label="magicmirror-dashboard-01">
+              <img src="images/magicmirror-dashboard-01.jpg" alt="Magic Mirror kiosk interface" loading="lazy">
+            </figure>
+            <figure class="frame" data-label="magicmirror-dashboard-03">
+              <img src="images/magicmirror-dashboard-03.jpg" alt="Analytics dashboard redesign" loading="lazy">
+            </figure>
+          </div>
+          
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "Every screen had one job, invite people to interact."
+          </blockquote>
+        </div>
+      </div>
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 06 · NURSERYWEB ============ -->
+    <section class="project" id="nurseryweb" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">Brand Evolution, Client by Client</h2>
+        <p class="project-copy">
+          Designed logos, websites, and visual directions for UK nursery clients, a different style for each brand, balancing personality with usability rather than repeating one visual formula.
+        </p>
+      </header>
+      <figure class="frame frame--full" data-reveal data-label="nurseryweb-brand-01">
+        <img src="images/nurseryweb-brand-01.jpg" alt="Nursery brand identity" loading="lazy">
+      </figure>
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+          <blockquote class="pull-quote side-quote rt-block" data-reveal>
+            "Every touchpoint should feel like it belongs to the same product, even when every client needs a different voice."
+          </blockquote>
+        </div>
+      </div>
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ 07 · SUITMATE (FYP) ============ -->
+    <section class="project" id="suitmate" data-expand data-expanded="false">
+      <header class="project-header" data-reveal>
+        <h2 class="word-reveal">SuitMate</h2>
+        <p class="project-copy">
+          Final year project: a concept for a heritage tailoring brand, drawing on Southeast Asia's colonial-era tailoring trade and a family history in the craft.
+        </p>
+      </header>
+
+      <figure class="frame frame--full" data-reveal data-label="suitmate-01">
+            <img src="images/suitmate-01.jpg" alt="Suitmate final year project" loading="lazy">
+          </figure>
+
+      <div class="project-more" data-more-panel>
+        <div class="project-more-inner">
+          
+        </div>
+      </div>
+      <button class="expand-btn rt-block" data-expand-trigger type="button">
+        <span class="expand-btn-label">Show full case study</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- ============ testing archive works ============ -->
+    
+    <!--<section class="project" id="archive">
+  <header class="project-header" data-reveal>
+    <h2 class="word-reveal">Archive</h2>
+    <p class="project-copy">A collection of product cycles, interactive experiences, and client-specific solutions.</p>
+  </header>
+
+  <div class="archive-grid" data-reveal>
+    <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
+    <div class="img-wrapper">
+      <img src="images/project-index/index_brand_refresh_3x.webp" alt="Product Full Cycle">
+    </div>
+    <div class="grid-label">04</div>
+    <h3 class="grid-title">Product Full Cycle</h3>
+  </div>
+  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
+    <div class="img-wrapper">
+      <img src="images/project-index/index_interactive_experience_3x.webp" alt="Product Full Cycle">
+    </div>
+    <div class="grid-label">04</div>
+    <h3 class="grid-title">Product Full Cycle</h3>
+  </div>
+  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
+    <div class="img-wrapper">
+      <img src="images/project-index/index_technical_pitch_graphics_3x.webp" alt="Product Full Cycle">
+    </div>
+    <div class="grid-label">04</div>
+    <h3 class="grid-title">Product Full Cycle</h3>
+  </div>
+  <div class="grid-item" onclick="openModal('product-cycle')" data-title="Product Full Cycle" data-body="..." data-quote="...">
+    <div class="img-wrapper">
+      <img src="images/project-index/index_other_brand_works_3x.webp" alt="Product Full Cycle">
+    </div>
+    <div class="grid-label">04</div>
+    <h3 class="grid-title">Product Full Cycle</h3>
+  </div>
+
+  </div>
+</section>-->
+
+  </div><!-- /#work -->
+
+  
+
+</main>
+
+<footer class="site-footer" id="contact" data-reveal>
+  <h2 class="footer-title word-reveal">Let's Connect</h2>
+  <p class="footer-body">WhatsApp me at <a href="https://wa.me/@yunee.yy" target="_blank" rel="noopener">@yunee.yy</a> or drop me an email at <a href="mailto:yuneeyyfoo@gmail.com">yuneeyyfoo@gmail.com</a>. <br>You can also find more of my earlier work on <a href="https://linkedin.com/in/yuenyifoo" target="_blank" rel="noopener">LinkedIn</a> or <a href="#" target="_blank" rel="noopener">Behance</a>, or view my <a href="assets/yuenyifoo-cv.pdf" target="_blank" rel="noopener">CV</a> here.</p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">
+<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="7 12 12 7 17 12"></polyline>
+    <line x1="12" y1="18" x2="12" y2="7"></line>
+</svg></button>
+
+<script>
+/* ==========================================================================
+   Scroll-reveal — adds .is-visible to any [data-reveal] element in view
+   ========================================================================== */
+(function revealOnScroll(){
+  const items = document.querySelectorAll('[data-reveal]');
+  if(!items.length) return;
+
+  if(!('IntersectionObserver' in window)){
+    items.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+  items.forEach(el => observer.observe(el));
+})();
+
+/* ==========================================================================
+   Placeholder fallback for broken image paths
+   ========================================================================== */
+(function placeholderFallback(){
+  document.querySelectorAll('.frame img, .index-card-img img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.closest('.frame, .index-card-img')?.classList.add('frame--empty');
+    }, { once: true });
+    if(img.complete && img.naturalWidth === 0){
+      img.closest('.frame, .index-card-img')?.classList.add('frame--empty');
+    }
+  });
+})();
+
+/* ==========================================================================
+   Word-reveal — splits .word-reveal headings into per-word spans so CSS
+   can stagger them in on scroll
+   ========================================================================== */
+(function initWordReveal(){
+  function run(){
+    document.querySelectorAll('.word-reveal').forEach(heading => {
+      const words = heading.textContent.trim().split(/\s+/);
+      heading.innerHTML = '';
+      words.forEach((word, index) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word';
+        wordSpan.textContent = word;
+        wordSpan.style.setProperty('--word-index', index);
+        heading.appendChild(wordSpan);
+        if(index < words.length - 1){
+          const space = document.createElement('span');
+          space.className = 'word-space';
+          space.innerHTML = '&nbsp;';
+          heading.appendChild(space);
+        }
+      });
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+
+/* ==========================================================================
+   Hero image trail — desktop cursor interaction, scoped to #hero
+   ========================================================================== */
+(function initImageTrail(){
+  if(window.innerWidth < 1200) return;
+
+  const trailImages = [
+    'images/hero-section/imagetrails_01_3x.webp',
+    'images/hero-section/imagetrails_02_3x.webp',
+    'images/hero-section/imagetrails_03_3x.webp',
+    'images/hero-section/imagetrails_04_3x.webp',
+    'images/hero-section/imagetrails_05_3x.webp',
+    'images/hero-section/imagetrails_06_3x.webp',
+    'images/hero-section/imagetrails_07_3x.webp',
+    'images/hero-section/imagetrails_08_3x.webp',
+    'images/hero-section/imagetrails_09_3x.webp',
+    'images/hero-section/imagetrails_10_3x.webp',
+    'images/hero-section/imagetrails_11_3x.webp',
+    'images/hero-section/imagetrails_12_3x.webp',
+    'images/hero-section/imagetrails_13_3x.webp',
+    'images/hero-section/imagetrails_14_3x.webp',
+  ];
+
+  let currentIndex = 0;
+  let lastX = 0, lastY = 0;
+  const threshold = 130;
+
+  const heroSection = document.getElementById('hero');
+  if(!heroSection) return;
+
+  heroSection.addEventListener('mousemove', (e) => {
+    if(window.innerWidth < 1024) return;
+    const currentX = e.pageX, currentY = e.pageY;
+    const distance = Math.hypot(currentX - lastX, currentY - lastY);
+    if(distance > threshold){
+      createTrailImage(trailImages[currentIndex], currentX, currentY);
+      lastX = currentX; lastY = currentY;
+      currentIndex = (currentIndex + 1) % trailImages.length;
+    }
+  });
+
+  function createTrailImage(src, x, y){
+    const container = document.getElementById('image-trail-container');
+    if(!container) return;
+    const img = document.createElement('img');
+    img.src = src;
+    img.className = 'trail-image';
+    const scrollX = window.scrollX || window.pageXOffset;
+    const scrollY = window.scrollY || window.pageYOffset;
+    img.style.left = `${x - scrollX}px`;
+    img.style.top = `${y - scrollY}px`;
+    container.appendChild(img);
+    setTimeout(() => img.classList.add('is-active'), 50);
+    setTimeout(() => {
+      img.classList.remove('is-active');
+      img.classList.add('is-fading');
+      setTimeout(() => img.remove(), 500);
+    }, 1000);
+  }
+})();
+
+/* ==========================================================================
+   Mobile hero frame — touch/narrow-screen fallback carousel
+   ========================================================================== */
+(function initMobileFrame(){
+  const myImages = [
+    'images/hero-section/imagetrails_01_3x.webp',
+    'images/hero-section/imagetrails_02_3x.webp',
+    'images/hero-section/imagetrails_03_3x.webp',
+    'images/hero-section/imagetrails_04_3x.webp',
+    'images/hero-section/imagetrails_05_3x.webp',
+    'images/hero-section/imagetrails_06_3x.webp',
+    'images/hero-section/imagetrails_07_3x.webp',
+    'images/hero-section/imagetrails_08_3x.webp',
+    'images/hero-section/imagetrails_09_3x.webp',
+    'images/hero-section/imagetrails_10_3x.webp',
+    'images/hero-section/imagetrails_11_3x.webp',
+    'images/hero-section/imagetrails_12_3x.webp',
+    'images/hero-section/imagetrails_13_3x.webp',
+    'images/hero-section/imagetrails_14_3x.webp',
+  ];
+
+  function getRandomRotate(){ return (Math.random() * 10 - 5).toFixed(1); }
+
+  function run(){
+    if(window.innerWidth >= 1200 && !matchMedia('(pointer:coarse)').matches) return;
+    const frame = document.querySelector('.hero-image-frame');
+    if(!frame) return;
+    frame.innerHTML = '';
+    myImages.forEach((src, index) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.className = 'frame-img';
+      if(index === 0){
+        img.classList.add('is-playing');
+        img.style.setProperty('--rand-deg', `${getRandomRotate()}deg`);
+      }
+      frame.appendChild(img);
+    });
+
+    const imgs = frame.querySelectorAll('.frame-img');
+    let currentIndex = 0;
+    setInterval(() => {
+      const oldImg = imgs[currentIndex];
+      const nextIndex = (currentIndex + 1) % imgs.length;
+      const nextImg = imgs[nextIndex];
+      imgs.forEach(img => img.classList.remove('was-playing'));
+      oldImg.classList.remove('is-playing');
+      oldImg.classList.add('was-playing');
+      nextImg.style.setProperty('--rand-deg', `${getRandomRotate()}deg`);
+      nextImg.classList.add('is-playing');
+      currentIndex = nextIndex;
+    }, 1000);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+
+/* ==========================================================================
+   Scroll-down arrow — fades once the visitor starts scrolling
+   ========================================================================== */
+window.addEventListener('scroll', () => {
+  const arrow = document.querySelector('.scroll-down-arrow');
+  if(!arrow) return;
+  if(window.scrollY > 100){
+    arrow.style.opacity = '0';
+    arrow.style.pointerEvents = 'none';
+  } else {
+    arrow.style.opacity = '0.6';
+    arrow.style.pointerEvents = 'auto';
+  }
+});
+
+/* ==========================================================================
+   Floating nav — picks up a background once the page scrolls
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.site-header');
+  if(!header) return;
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 20);
+  });
+});
+
+/* ==========================================================================
+   Project index — fanned hover cards
+   Hovering a card lifts it forward and reveals its description; cards on
+   either side shift aside. Reverts to a plain overlapping fan on mouseleave.
+   ========================================================================== */
+(function initIndexFan(){
+  const stack = document.getElementById('indexFan');
+  if(!stack) return;
+  const cards = Array.from(stack.querySelectorAll('.index-card'));
+  const n = cards.length;
+
+  cards.forEach((card, i) => {
+    const rot = (i - (n - 1) / 2) * 2.4;
+    card.dataset.baseRot = rot.toFixed(2) + 'deg';
+    card.style.setProperty('--rot', card.dataset.baseRot);
+  });
+
+  function reset(){
+    cards.forEach(card => {
+      card.classList.remove('is-active');
+      card.style.setProperty('--rot', card.dataset.baseRot);
+      card.style.setProperty('--push', '0px');
+      card.style.setProperty('--lift', '0px');
+      card.style.setProperty('--scale', '1');
+      card.style.zIndex = '';
+    });
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener('mouseenter', () => {
+      cards.forEach((c, j) => {
+        if(j === i){
+          c.classList.add('is-active');
+          c.style.setProperty('--rot', '0deg');
+          c.style.setProperty('--lift', '-26px');
+          c.style.setProperty('--scale', '1.05');
+          c.style.zIndex = 30;
+        } else {
+          const dist = j - i;
+          const dir = dist > 0 ? 1 : -1;
+          const amount = Math.max(0, 36 - Math.abs(dist) * 7);
+          c.classList.remove('is-active');
+          c.style.setProperty('--rot', c.dataset.baseRot);
+          c.style.setProperty('--push', (dir * amount) + 'px');
+          c.style.setProperty('--lift', '0px');
+          c.style.setProperty('--scale', '1');
+          c.style.zIndex = String(n - Math.abs(dist));
+        }
+      });
+    });
+  });
+
+  stack.addEventListener('mouseleave', reset);
+})();
+
+/* ==========================================================================
+   Project index — reveal cards one by one as the section scrolls into view
+   Runs once per page load. Sits on top of the fan transform (--rot/--push/
+   --lift/--scale) via a separate --reveal-y / --reveal-o pair, so it doesn't
+   fight with the hover interaction above.
+   ========================================================================== */
+(function initIndexReveal(){
+  const section = document.getElementById('index');
+  const stack = document.getElementById('indexFan');
+  if(!section || !stack) return;
+  const cards = Array.from(stack.querySelectorAll('.index-card'));
+  if(!cards.length) return;
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.style.setProperty('--reveal-y', '0px');
+            card.style.setProperty('--reveal-o', '1');
+          }, i * 100);
+        });
+        revealObserver.unobserve(section);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  revealObserver.observe(section);
+})();
+
+
+
+/* ==========================================================================
+   Case studies now use the flowing .project layout (see style.css), so the
+   sticky pinned-image / beat-swap behaviour is no longer needed here.
+   ========================================================================== */
+
+/* ==========================================================================
+   Scroll percentage — shown in the nav bar beside the CV button
+   ========================================================================== */
+(function initScrollPercent(){
+  const el = document.getElementById('scrollPercent');
+  if(!el) return;
+  function update(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    el.textContent = Math.round(pct) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* ==========================================================================
+   Case study expand/collapse — button sits after .project-more in the DOM,
+   so expanding the panel naturally pushes it to the end of the section;
+   collapsing brings it back up next to the preview.
+   ========================================================================== */
+(function initExpandButtons(){
+  document.querySelectorAll('[data-expand]').forEach(section => {
+    const btn = section.querySelector('[data-expand-trigger]');
+    const label = btn ? btn.querySelector('.expand-btn-label') : null;
+    if(!btn) return;
+    btn.addEventListener('click', () => {
+      const isOpen = section.dataset.expanded === 'true';
+      section.dataset.expanded = isOpen ? 'false' : 'true';
+      if(label) label.textContent = isOpen ? 'Show full case study' : 'Show less';
+    });
+  });
+})();
+
+/* ==========================================================================
+   Back to top
+   ========================================================================== */
+(function initBackToTop(){
+  const toTop = document.getElementById('toTop');
+  if(!toTop) return;
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+
+
+/* ==========================================================================
+   nav bar filter differences
+   ========================================================================== */
+const header = document.querySelector('.site-header');
+const darkSections = document.querySelectorAll('.is-dark-background'); // Add this class to your dark sections
+
+const observerOptions = {
+  root: null, // viewport
+  threshold: 0.5, // Trigger when 50% of the header is over a dark section
+  rootMargin: "-60px 0px 0px 0px" // Adjust for header height
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // We are over a dark section, turn text white
+      header.classList.add('is-scrolled');
+    } else {
+      // We are over a light section, turn text black
+      header.classList.remove('is-scrolled');
+    }
+  });
+}, observerOptions);
+
+// 2. Observe all dark sections
+darkSections.forEach(section => {
+  observer.observe(section);
+});
+
+
+/* ==========================================================================
+   archeive modal
+   ========================================================================== */
+function openModal(id) {
+  // 获取当前点击的元素
+  const triggerEl = event.currentTarget;
+  
+  // 从 HTML 的 data 属性中提取数据
+  const d = {
+    title: triggerEl.dataset.title,
+    images: triggerEl.dataset.images.split(','), // 将逗号分隔的字符串转为数组
+    body: triggerEl.dataset.body.split(','),
+    quote: triggerEl.dataset.quote
+  };
+
+  // 生成 HTML 逻辑保持不变
+  let html = `<h3>${d.title}</h3>`;
+  d.images.forEach(src => { html += `<img src="${src}" alt="${d.title}">`; });
+  d.body.forEach(p => { html += `<p>${p}</p>`; });
+  if(d.quote) html += `<blockquote>"${d.quote}"</blockquote>`;
+  
+  modalContent.innerHTML = html;
+  overlay.classList.add('open');
+}
+
+
+</script>
+<div class="cursor-caption"></div>
+<script>
+(function(){
+  var body=document.body,doc=document;
+  var META=[
+    ['brand-refresh','Brand refresh','#2340ff'],
+    ['design-system','Visual design system','#c8f560'],
+    ['marketing','Technical & pitch graphics','#ff9ec8'],
+    ['product-cycle','Product & dashboard UI','#ff6a2b'],
+    ['magic-mirror','Magic Mirror kiosk','#fff1dc'],
+    ['nurseryweb','NurseryWeb','#2340ff'],
+    ['suitmate','SuitMate','#2a0e5c']
+  ].filter(function(m){return doc.getElementById(m[0])});
+  if(!META.length)return;
+  body.classList.add('cards');
+  function el(t,c,x){var e=doc.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function pop(e,d){e.classList.add('pop');e.style.setProperty('--d',d);return e}
+  function thumb(id){var im=doc.querySelector('.index-card[href="#'+id+'"] img');
+    return im?im.getAttribute('src'):(id==='nurseryweb'||id==='suitmate'?'images/project-index/index_other_brand_works_3x.webp':'')}
+  function idx(id){for(var k=0;k<META.length;k++)if(META[k][0]===id)return k;return -1}
+
+  /* ---- case study detail (opens immediately from a thumbnail) ---- */
+  var openSec=null,closeBtn=el('button','');closeBtn.id='cdetail';closeBtn.type='button';closeBtn.setAttribute('aria-label','Close case study');closeBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';var prog=el('div','','0%');prog.id='cprog';
+  function addFoot(sec,k){
+    if(sec.querySelector('.cfoot'))return;
+    var f=el('div','cfoot'),nx=META[k+1];
+    if(nx){
+      var a=el('a','cnext');a.href='#'+nx[0];a.style.setProperty('--tc',nx[2]);
+      a.appendChild(el('span','cl','Next case study'));a.appendChild(el('strong','',nx[1]));
+      var box=el('span','cnimg'),src=thumb(nx[0]);
+      if(src){var im=doc.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.onerror=function(){im.remove()};box.appendChild(im)}
+      a.appendChild(box);
+      a.addEventListener('click',function(e){e.preventDefault();openDetail(nx[0])});
+      f.appendChild(a);
+    }else{
+      f.appendChild(el('span','cl','Get in touch'));f.lastChild.style.cssText='display:block;font-size:13px;opacity:.65;margin-bottom:8px;font-weight:700';
+      f.appendChild(el('strong','',"Let’s connect."));
+      var lk2=el('div','links');
+      [['Email','mailto:yuneeyyfoo@gmail.com'],['WhatsApp','https://wa.me/@yunee.yy'],['LinkedIn','https://linkedin.com/in/yuenyifoo']].forEach(function(x){
+        var l=el('a','',x[0]);l.href=x[1];if(x[1].indexOf('http')===0){l.target='_blank';l.rel='noopener'}lk2.appendChild(l)});
+      f.appendChild(lk2);
+    }
+    sec.appendChild(f);
+  }
+  function showProg(sec){var m=sec.scrollHeight-sec.clientHeight;prog.textContent=(m>0?Math.min(100,Math.round(sec.scrollTop/m*100)):0)+'%'}
+  var revealIO=null;
+  function revealIn(sec){
+    if(revealIO){revealIO.disconnect();revealIO=null}
+    var items=[].slice.call(sec.querySelectorAll('[data-reveal]'));
+    items.forEach(function(e){e.classList.remove('is-visible')});
+    if(!('IntersectionObserver' in window)){items.forEach(function(e){e.classList.add('is-visible')});return}
+    revealIO=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-visible');revealIO.unobserve(en.target)}});
+    },{root:sec,threshold:.14,rootMargin:'0px 0px -40px 0px'});
+    requestAnimationFrame(function(){items.forEach(function(e){revealIO&&revealIO.observe(e)})});
+  }
+  function openDetail(id){
+    var k=idx(id),sec=doc.getElementById(id);if(k<0||!sec)return;
+    if(openSec)openSec.classList.remove('open');
+    sec.dataset.expanded='true';addFoot(sec,k);sec.classList.add('open');body.classList.add('detail');sec.scrollTop=0;
+    revealIn(sec);
+    if(!sec.dataset.pg){sec.dataset.pg='1';sec.addEventListener('scroll',function(){if(sec===openSec)showProg(sec)},{passive:true})}
+    showProg(sec);
+    openSec=sec;
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+  }
+  function closeDetail(){
+    if(!openSec)return;
+    openSec.classList.remove('open');body.classList.remove('detail');openSec=null;
+    if(revealIO){revealIO.disconnect();revealIO=null}
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  }
+  closeBtn.addEventListener('click',closeDetail);
+
+  /* ---- first page: horizontal row of case study thumbnails ---- */
+  var root=el('div');root.id='cards';
+  var story=el('a','',"My story");story.id='cstory';story.href='index.html';story.style.color='#fff1dc';
+  var home=el('section','c on');home.style.setProperty('--bg','#2a0e5c');home.style.setProperty('--fg','#fff1dc');
+  home.appendChild(pop(el('h2','','Pick a case study'),0));
+  var row=el('div','hrow');
+  META.forEach(function(m,k){
+    var a=el('a','tile');a.href='#'+m[0];a.style.setProperty('--tc',m[2]);
+    var f=el('span','tf'),src=thumb(m[0]);
+    if(src){var im=doc.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.onerror=function(){im.remove()};f.appendChild(im)}
+    var n=el('span','tn');n.appendChild(el('em','',('0'+(k+1)).slice(-2)));n.appendChild(doc.createTextNode(m[1]));
+    a.appendChild(f);a.appendChild(n);pop(a,k+1);
+    a.addEventListener('click',function(e){e.preventDefault();openDetail(m[0])});
+    row.appendChild(a);
+  });
+  home.appendChild(row);
+  root.appendChild(story);root.appendChild(home);
+  body.appendChild(root);body.appendChild(closeBtn);body.appendChild(prog);
+
+  // pagination dots under the thumbnails
+  var dots=el('div','dots'),dl=[];
+  META.forEach(function(m,k){
+    var d=el('button','dot');d.type='button';d.setAttribute('aria-label','Go to '+m[1]);
+    d.addEventListener('click',function(){
+      var t=row.children[k];if(t)row.scrollTo({left:Math.max(0,t.offsetLeft+t.offsetWidth/2-row.clientWidth/2),behavior:'smooth'});
+    });
+    dots.appendChild(d);dl.push(d);
+  });
+  home.appendChild(dots);
+  function step(d){row.scrollBy({left:d*Math.max(160,row.clientWidth*.7),behavior:'smooth'})}
+  function sync(){
+    var over=row.scrollWidth>row.clientWidth+4;dots.hidden=!over;if(!over)return;
+    var c=row.scrollLeft+row.clientWidth/2,best=0,bd=1e9;
+    for(var k=0;k<row.children.length;k++){var t=row.children[k],d=Math.abs(t.offsetLeft+t.offsetWidth/2-c);if(d<bd){bd=d;best=k}}
+    dl.forEach(function(d,k){d.classList.toggle('on',k===best)});
+  }
+  row.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);window.addEventListener('load',sync);
+  // mouse wheel scrolls the row sideways when it overflows
+  row.addEventListener('wheel',function(e){
+    if(row.scrollWidth<=row.clientWidth+4||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    e.preventDefault();row.scrollLeft+=e.deltaY;
+  },{passive:false});
+  doc.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&openSec){closeDetail();return}
+    if(openSec)return;
+    if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);
+  });
+  // drag to scroll with the mouse (touch already scrolls natively)
+  var drag=null,moved=false;
+  row.addEventListener('dragstart',function(e){e.preventDefault()});
+  row.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    drag={x:e.clientX,l:row.scrollLeft};moved=false;
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!drag)return;var dx=e.clientX-drag.x;
+    if(!moved&&Math.abs(dx)>5){moved=true;row.classList.add('drag')}
+    if(moved)row.scrollLeft=drag.l-dx;
+  });
+  function endDrag(){if(!drag)return;drag=null;row.classList.remove('drag')}
+  window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
+  row.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  sync();
+  var h=location.hash.slice(1);if(idx(h)>=0)openDetail(h);
+})();
+</script>
+</body>
+</html>
